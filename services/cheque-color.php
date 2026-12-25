@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس ChequeColor — استعلام رنگ چک صیادی
+ * استعلام رنگ چک صیادی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_cheque_color')) {
     /**
-     * استعلام رنگ چک صیادی
+     * استعلام رنگ چک صیادی برای سنجش ریسک معامله
      *
-     * دریافت وضعیت اعتباری صادرکننده‌ی چک به‌صورت رنگ برای تعیین ریسک معامله.
-     *
-     * @param string $nationalCode کد ملی یا شناسه ملی
-     * @param bool   $isCompany    حقوقی یا حقیقی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی یا شناسه ملی
+     * @param bool   $is_company    شخص حقوقی true و شخص حقیقی false
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['chequeColor']
      */
-    function apiir_cheque_color($nationalCode, $isCompany = false, $timeout = APIIR_TIMEOUT)
+    function apiir_cheque_color($national_code, $is_company, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/ChequeColor', [
-            'nationalCode' => $nationalCode,
-            'isCompany'    => (bool)$isCompany,
+            'nationalCode' => (string)$national_code,
+            'isCompany'    => (bool)$is_company,
         ], $timeout);
     }
 }

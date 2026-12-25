@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس Call — وب سرویس تماس تلفنی
+ * وب سرویس تماس تلفنی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_call')) {
     /**
-     * وب سرویس تماس تلفنی
+     * برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها
      *
-     * برقراری تماس تلفنی و پخش فایل صوتی برای فهرستی از شماره‌های ثابت و همراه؛ بدون بلک‌لیست.
-     *
-     * @param string $voiceID شناسه فایل صوتی
-     * @param array  $numbers لیستی از شماره موبایل‌ها یا تلفن‌های ثابت
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (ارسال گروهی به فهرست شماره‌ها و پردازش زمان‌بر)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $voice_id شناسه فایل صوتی
+     * @param array  $numbers  فهرست شماره‌های موبایل یا تلفن ثابت
+     * @param int    $timeout  مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی تماس ثبت شد
      */
-    function apiir_call($voiceID, $numbers, $timeout = 120)
+    function apiir_call($voice_id, $numbers, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/Call', [
-            'voiceID' => $voiceID,
-            'numbers' => (array)$numbers,
+            'voiceID' => (string)$voice_id,
+            'numbers' => $numbers,
         ], $timeout);
     }
 }

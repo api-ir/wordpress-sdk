@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس IsHoliday — استعلام تعطیلی امروز
+ * استعلام تعطیلی امروز
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_is_holiday')) {
     /**
-     * استعلام تعطیلی امروز
+     * تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها
      *
-     * تعیین تعطیل بودن امروز؛ برای اجرا یا توقف برخی سرویس‌ها در روزهای تعطیل.
-     *
-     * @param bool $weekend تعطیلات آخر هفته هم لحاظ شود؟
-     * @param int  $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param bool|null $weekend تعطیلات آخر هفته هم در نظر گرفته شود
+     * @param int       $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی امروز تعطیل است
      */
-    function apiir_is_holiday($weekend = true, $timeout = APIIR_TIMEOUT)
+    function apiir_is_holiday($weekend = null, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/IsHoliday', [
-            'weekend' => (bool)$weekend,
+            'weekend' => $weekend === null ? null : (bool)$weekend,
         ], $timeout);
     }
 }

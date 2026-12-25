@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس SendSms — ارسال پیامک خدماتی
+ * ارسال پیامک خدماتی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_send_sms')) {
     /**
-     * ارسال پیامک خدماتی
-     *
-     * ارسال پیامک خدماتی به فهرستی از شماره‌ها با خط اختصاصی.
+     * ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها
      *
      * @param string $message متن پیامک
-     * @param array  $mobiles موبایل‌ها به صورت لیست
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (ارسال گروهی به فهرست شماره‌ها و پردازش زمان‌بر)
-     * @return array success / code / message / data — خروجی data از نوع int است
+     * @param array  $mobiles فهرست شماره‌های موبایل
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']
      */
-    function apiir_send_sms($message, $mobiles, $timeout = 120)
+    function apiir_send_sms($message, $mobiles, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/SendSms', [
-            'message' => $message,
-            'mobiles' => (array)$mobiles,
+            'message' => (string)$message,
+            'mobiles' => $mobiles,
         ], $timeout);
     }
 }

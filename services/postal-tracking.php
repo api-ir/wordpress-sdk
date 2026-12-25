@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس PostalTracking — سرویس رهیگیری بسته پستی
+ * سرویس رهیگیری بسته پستی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_postal_tracking')) {
     /**
-     * سرویس رهیگیری بسته پستی
+     * پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری
      *
-     * دریافت وضعیت و همه‌ی رویدادهای یک مرسوله‌ی پستی از تولید بارکد تا تحویل با کد رهگیری.
-     *
-     * @param string $trackingCode کد رهیگیری مرسوله
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $tracking_code کد رهگیری مرسوله
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['details']
      */
-    function apiir_postal_tracking($trackingCode, $timeout = APIIR_TIMEOUT)
+    function apiir_postal_tracking($tracking_code, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/PostalTracking', [
-            'trackingCode' => $trackingCode,
+            'trackingCode' => (string)$tracking_code,
         ], $timeout);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس Shahkar — احراز هویت شاهکار
+ * احراز هویت شاهکار
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,22 +14,20 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_shahkar')) {
     /**
-     * احراز هویت شاهکار
+     * تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی
      *
-     * تطبیق کد ملی یا شناسه ملی با شماره موبایل؛ داده‌ها به‌صورت رمزشده استعلام می‌شود.
-     *
-     * @param string $nationalCode کد ملی یا شناسه ملی
-     * @param string $mobile       موبایل با فرمت 09120001111
-     * @param bool   $isCompany    حقوقی یا حقیقی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $national_code کد ملی یا شناسه ملی
+     * @param string $mobile        شماره موبایل با قالب 09120001111
+     * @param bool   $is_company    شخص حقوقی true و شخص حقیقی false
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی تطابق دارد
      */
-    function apiir_shahkar($nationalCode, $mobile, $isCompany = false, $timeout = APIIR_TIMEOUT)
+    function apiir_shahkar($national_code, $mobile, $is_company, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/Shahkar', [
-            'nationalCode' => $nationalCode,
-            'mobile'       => $mobile,
-            'isCompany'    => (bool)$isCompany,
+            'nationalCode' => (string)$national_code,
+            'mobile'       => (string)$mobile,
+            'isCompany'    => (bool)$is_company,
         ], $timeout);
     }
 }

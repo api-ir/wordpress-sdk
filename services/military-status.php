@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس MilitaryStatus — استعلام خدمت سربازی
+ * استعلام خدمت سربازی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_military_status')) {
     /**
-     * استعلام خدمت سربازی
+     * استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد
      *
-     * استعلام وضعیت نظام وظیفه‌ی فرد با کد ملی و تاریخ تولد؛ مناسب فرآیندهای استخدامی و اداری.
-     *
-     * @param string $nationalCode کد ملی شخص جهت استعلام وضعیت نظام وظیفه
-     * @param string $birthDate    تاریخ تولد شخص به فرمت yyyy/mm/dd
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی
+     * @param string $birth_date    تاریخ تولد شمسی با قالب 1370/05/20
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['isAllowed']
      */
-    function apiir_military_status($nationalCode, $birthDate, $timeout = APIIR_TIMEOUT)
+    function apiir_military_status($national_code, $birth_date, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/MilitaryStatus', [
-            'nationalCode' => $nationalCode,
-            'birthDate'    => $birthDate,
+            'nationalCode' => (string)$national_code,
+            'birthDate'    => (string)$birth_date,
         ], $timeout);
     }
 }

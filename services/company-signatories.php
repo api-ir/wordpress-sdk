@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس CompanySignatories — استعلام صاحبین حق امضا شرکت‌ها
+ * استعلام صاحبین حق امضا شرکت‌ها
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_company_signatories')) {
     /**
-     * استعلام صاحبین حق امضا شرکت‌ها
+     * فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی
      *
-     * دریافت فهرست افرادی که طبق روزنامه رسمی در یک شرکت یا سازمان حق امضا دارند.
-     *
-     * @param string $nationalID شناسه ملی شرکت
-     * @param int    $timeout    مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_id شناسه ملی شرکت
+     * @param int    $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['title']
      */
-    function apiir_company_signatories($nationalID, $timeout = APIIR_TIMEOUT)
+    function apiir_company_signatories($national_id, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/CompanySignatories', [
-            'nationalID' => $nationalID,
+            'nationalID' => (string)$national_id,
         ], $timeout);
     }
 }

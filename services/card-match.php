@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس CardMatch — تطبیق کد ملی با کارت بانکی
+ * تطبیق کد ملی با کارت بانکی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,22 +14,20 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_card_match')) {
     /**
-     * تطبیق کد ملی با کارت بانکی
+     * اطمینان از تعلق کارت بانکی به کد ملی مشتری
      *
-     * بررسی تعلق کارت بانکی به کد ملی و تاریخ تولد مشتری.
-     *
-     * @param string $nationalCode کد ملی
-     * @param string $birthDate    تاریخ تولد به فرمت 1370/1/1
-     * @param string $cardNumber   شماره کارت بانکی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $national_code کد ملی
+     * @param string $birth_date    تاریخ تولد شمسی با قالب 1370/1/1
+     * @param string $card_number   شماره کارت بانکی ۱۶ رقمی
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی تطابق دارد
      */
-    function apiir_card_match($nationalCode, $birthDate, $cardNumber, $timeout = APIIR_TIMEOUT)
+    function apiir_card_match($national_code, $birth_date, $card_number, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/CardMatch', [
-            'nationalCode' => $nationalCode,
-            'birthDate'    => $birthDate,
-            'cardNumber'   => $cardNumber,
+            'nationalCode' => (string)$national_code,
+            'birthDate'    => (string)$birth_date,
+            'cardNumber'   => (string)$card_number,
         ], $timeout);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس ActivePlates — استعلام پلاک های فعال
+ * استعلام پلاک های فعال
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_active_plates')) {
     /**
-     * استعلام پلاک های فعال
+     * فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ
      *
-     * دریافت فهرست کامل پلاک‌های فرد همراه با وضعیت فعال یا فک‌شده، تاریخ و توضیحات فک.
-     *
-     * @param string $nationalCode کد ملی صاحب خودرو
-     * @param string $mobile       شماره موبایل صاحب خودرو
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data آرایه‌ای از آبجکت‌ها است
+     * @param string $national_code کد ملی
+     * @param string $mobile        شماره موبایل با قالب 09120001111
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array فهرست نتیجه در $result['data']
      */
-    function apiir_active_plates($nationalCode, $mobile, $timeout = APIIR_TIMEOUT)
+    function apiir_active_plates($national_code, $mobile, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/ActivePlates', [
-            'nationalCode' => $nationalCode,
-            'mobile'       => $mobile,
+            'nationalCode' => (string)$national_code,
+            'mobile'       => (string)$mobile,
         ], $timeout);
     }
 }

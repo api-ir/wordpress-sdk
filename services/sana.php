@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس Sana — استعلام سامانه ثنا
+ * استعلام سامانه ثنا
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_sana')) {
     /**
-     * استعلام سامانه ثنا
+     * استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی
      *
-     * بررسی داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی.
-     *
-     * @param string $nationalCode کد ملی یا شناسه ملی
-     * @param bool   $isCompany    حقوقی یا حقیقی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $national_code کد ملی یا شناسه ملی
+     * @param bool   $is_company    شخص حقوقی true و شخص حقیقی false
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی ثبت‌نام ثنا دارد
      */
-    function apiir_sana($nationalCode, $isCompany = false, $timeout = APIIR_TIMEOUT)
+    function apiir_sana($national_code, $is_company, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/Sana', [
-            'nationalCode' => $nationalCode,
-            'isCompany'    => (bool)$isCompany,
+            'nationalCode' => (string)$national_code,
+            'isCompany'    => (bool)$is_company,
         ], $timeout);
     }
 }

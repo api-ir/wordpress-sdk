@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس GasBillInfo — وب سرویس قبض گاز با جزئیات
+ * وب سرویس قبض گاز با جزئیات
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_gas_bill_info')) {
     /**
-     * وب سرویس قبض گاز با جزئیات
+     * وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک
      *
-     * بررسی وضعیت پرداخت و بدهی قبض گاز همراه با مشخصات اشتراک.
-     *
-     * @param string $billID  شناسه اشتراک
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $bill_id شناسه اشتراک
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['amount']
      */
-    function apiir_gas_bill_info($billID, $timeout = APIIR_TIMEOUT)
+    function apiir_gas_bill_info($bill_id, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/GasBillInfo', [
-            'billID' => $billID,
+            'billID' => (string)$bill_id,
         ], $timeout);
     }
 }

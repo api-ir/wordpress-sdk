@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس IbanMatch — تطبیق کد ملی با شبا
+ * تطبیق کد ملی با شبا
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,22 +14,20 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_iban_match')) {
     /**
-     * تطبیق کد ملی با شبا
+     * اطمینان از تعلق شماره شبا به کد ملی مشتری
      *
-     * بررسی تعلق شماره شبا به کد ملی و تاریخ تولد مشتری.
-     *
-     * @param string $nationalCode کد ملی
-     * @param string $birthDate    تاریخ تولد به فرمت 1370/1/1
-     * @param string $iban         شماره شبا ۲۶ رقمی به فرمت IR000000000000000000000000
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $national_code کد ملی
+     * @param string $birth_date    تاریخ تولد شمسی با قالب 1370/1/1
+     * @param string $iban          شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی تطابق دارد
      */
-    function apiir_iban_match($nationalCode, $birthDate, $iban, $timeout = APIIR_TIMEOUT)
+    function apiir_iban_match($national_code, $birth_date, $iban, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/IbanMatch', [
-            'nationalCode' => $nationalCode,
-            'birthDate'    => $birthDate,
-            'iban'         => $iban,
+            'nationalCode' => (string)$national_code,
+            'birthDate'    => (string)$birth_date,
+            'iban'         => (string)$iban,
         ], $timeout);
     }
 }

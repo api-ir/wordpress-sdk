@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس IbanInfo — استعلام نام دارنده شبا
+ * استعلام نام دارنده شبا
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_iban_info')) {
     /**
-     * استعلام نام دارنده شبا
+     * استعلام نام شخص، نام بانک و فعال بودن شبا
      *
-     * دریافت نام دارنده، نام بانک و وضعیت فعال بودن یک شماره شبا.
-     *
-     * @param string $iban    شماره شبا ۲۶ رقمی به فرمت IR000000000000000000000000
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $iban    شماره شبا ۲۶ نویسه‌ای با پیشوند IR
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['name']
      */
     function apiir_iban_info($iban, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/IbanInfo', [
-            'iban' => $iban,
+            'iban' => (string)$iban,
         ], $timeout);
     }
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس VehicleViolation — وب سرویس استعلام خلافی خودرو
+ * وب سرویس استعلام خلافی خودرو
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,22 +14,20 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_vehicle_violation')) {
     /**
-     * وب سرویس استعلام خلافی خودرو
+     * استعلام خلافی‌های خودرو با جزئیات هر تخلف
      *
-     * استعلام فهرست خلافی‌های خودرو همراه با مبلغ کل و تعداد.
-     *
-     * @param string $nationalCode کد ملی
-     * @param string $mobile       شماره موبایل
-     * @param string $plateNumber  پلاک به فرمت: ایران 11 – 1111 ب 11
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی
+     * @param string $mobile        شماره موبایل با قالب 09120001111
+     * @param string $plate_number  پلاک خودرو
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['warnings']
      */
-    function apiir_vehicle_violation($nationalCode, $mobile, $plateNumber, $timeout = APIIR_TIMEOUT)
+    function apiir_vehicle_violation($national_code, $mobile, $plate_number, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/VehicleViolation', [
-            'nationalCode' => $nationalCode,
-            'mobile'       => $mobile,
-            'plateNumber'  => $plateNumber,
+            'nationalCode' => (string)$national_code,
+            'mobile'       => (string)$mobile,
+            'plateNumber'  => (string)$plate_number,
         ], $timeout);
     }
 }

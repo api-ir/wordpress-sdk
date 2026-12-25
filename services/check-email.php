@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس CheckEmail — اعتبار سنجی ایمیل
+ * اعتبار سنجی ایمیل
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_check_email')) {
     /**
-     * اعتبار سنجی ایمیل
+     * استعلام صحت آدرس و فعال بودن یک ایمیل
      *
-     * بررسی صحت آدرس و فعال بودن یک ایمیل.
-     *
-     * @param string $email   ایمیل
-     * @param int    $timeout مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data از نوع boolean است
+     * @param string $email   نشانی ایمیل
+     * @param int    $timeout مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array مقدار $result['data'] برابر true یعنی ایمیل معتبر است
      */
     function apiir_check_email($email, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/CheckEmail', [
-            'email' => $email,
+            'email' => (string)$email,
         ], $timeout);
     }
 }

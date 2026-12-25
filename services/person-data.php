@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس PersonData — استعلام مشخصات هویتی 2
+ * استعلام مشخصات هویتی 2
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,20 +14,18 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_person_data')) {
     /**
-     * استعلام مشخصات هویتی 2
+     * استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی
      *
-     * دریافت مشخصات هویتی، وضعیت حیات و تصویر کارت ملی فرد از ثبت احوال (ارائه به سازمان‌ها با مجوزهای لازم).
-     *
-     * @param string $nationalCode کد ملی
-     * @param string $birthDate    تاریخ تولد به فرمت 1370/1/1
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه (پاسخ شامل تصویر کارت ملی به‌صورت Base64 است و حجم بیشتری دارد)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی
+     * @param string $birth_date    تاریخ تولد شمسی با قالب 1370/1/1
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['firstName']
      */
-    function apiir_person_data($nationalCode, $birthDate, $timeout = 60)
+    function apiir_person_data($national_code, $birth_date, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/PersonData', [
-            'nationalCode' => $nationalCode,
-            'birthDate'    => $birthDate,
+            'nationalCode' => (string)$national_code,
+            'birthDate'    => (string)$birth_date,
         ], $timeout);
     }
 }

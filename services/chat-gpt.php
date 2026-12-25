@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس ChatGPT — وب سرویس Chat GPT
+ * وب سرویس Chat GPT
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,22 +14,20 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_chat_gpt')) {
     /**
-     * وب سرویس Chat GPT
+     * دسترسی به GPT نسخه ۴ برای پردازش متن
      *
-     * ارسال دستور و متن به GPT نسخه‌ی ۴ و دریافت پاسخ متنی.
-     *
-     * @param string $command     دستور پردازش (نمونه: GenerateSummary)
-     * @param string $data        متن ورودی برای پردازش
-     * @param float  $temperature میزان خلاقیت پاسخ (پیش‌فرض 1)
-     * @param int    $timeout     مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۶۰ ثانیه (پردازش هوش مصنوعی زمان‌بر است)
-     * @return array success / code / message / data — خروجی data از نوع string است
+     * @param string     $command     نام دستور
+     * @param string     $data        متن ورودی
+     * @param float|null $temperature مقدار temperature مدل، عدد اعشاری
+     * @param int        $timeout     مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']
      */
-    function apiir_chat_gpt($command, $data, $temperature = 1.0, $timeout = 60)
+    function apiir_chat_gpt($command, $data, $temperature = null, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/ChatGPT', [
-            'command'     => $command,
-            'data'        => $data,
-            'temperature' => (float)$temperature,
+            'command'     => (string)$command,
+            'data'        => (string)$data,
+            'temperature' => $temperature === null ? null : (float)$temperature,
         ], $timeout);
     }
 }

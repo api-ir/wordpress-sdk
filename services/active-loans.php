@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس ActiveLoans — استعلام تسهیلات فعال بانکی
+ * استعلام تسهیلات فعال بانکی
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_active_loans')) {
     /**
-     * استعلام تسهیلات فعال بانکی
+     * استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات
      *
-     * مشاهده‌ی تسهیلات و وام‌های فعال مشتری همراه با مانده بدهی، سررسیدگذشته و معوق.
-     *
-     * @param string $nationalCode کد ملی یا شناسه ملی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی یا شناسه ملی
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['count']
      */
-    function apiir_active_loans($nationalCode, $timeout = APIIR_TIMEOUT)
+    function apiir_active_loans($national_code, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/ActiveLoans', [
-            'nationalCode' => $nationalCode,
+            'nationalCode' => (string)$national_code,
         ], $timeout);
     }
 }

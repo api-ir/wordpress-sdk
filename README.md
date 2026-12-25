@@ -1,30 +1,30 @@
-# API.IR WordPress SDK
+<div dir="rtl">
 
-SDK رسمی وردپرس **api.ir** — کتابخانه‌ای ساده و بدون وابستگی که فقط با توابع داخلی وردپرس (`wp_remote_post`) کار می‌کند. این پوشه را داخل افزونه یا قالب خود کپی می‌کنید و در چند دقیقه اولین استعلام را می‌گیرید.
+# کیت توسعه‌ی رسمی وردپرس برای api.ir
 
-- **نسخه:** 1.0.0
-- **پیش‌نیاز:** وردپرس ۶ به بالا، PHP 7.4 به بالا
-- **آدرس سرویس:** `https://s.api.ir` (ثابت)
+با این SDK وب‌سرویس‌های api.ir را در افزونه یا قالب وردپرس خود فراخوانی کنید. این بسته خودش افزونه نیست و از پیشخوان نصب نمی‌شود.
 
-## فهرست مطالب
+نسخه‌ی `1.0.0`
+
+**فهرست مطالب**
 
 1. [معرفی api.ir](#۱-معرفی-apiir)
 2. [ثبت‌نام و دریافت کلید](#۲-ثبتنام-و-دریافت-کلید)
-3. [شروع سریع — افزودن SDK به افزونه‌ی خودتان](#۳-شروع-سریع--افزودن-sdk-به-افزونهی-خودتان)
+3. [شروع سریع](#۳-شروع-سریع)
 4. [قرارداد خروجی](#۴-قرارداد-خروجی)
 5. [فهرست کامل وب‌سرویس‌ها](#۵-فهرست-کامل-وبسرویسها)
 6. [راهنمای هر سرویس](#۶-راهنمای-هر-سرویس)
 7. [سناریوهای پرکاربرد](#۷-سناریوهای-پرکاربرد)
-8. [تست بدون هزینه](#۸-تست-بدون-هزینه)
+8. [بررسی اتصال و کلید](#۸-بررسی-اتصال-و-کلید)
 9. [مدیریت خطا](#۹-مدیریت-خطا)
-10. [نکات امنیتی و عملیاتی وردپرس](#۱۰-نکات-امنیتی-و-عملیاتی-وردپرس)
+10. [نکات امنیتی و عملیاتی](#۱۰-نکات-امنیتی-و-عملیاتی)
 11. [پشتیبانی و منابع](#۱۱-پشتیبانی-و-منابع)
 
 ---
 
 ## ۱. معرفی api.ir
 
-**api.ir** یک **پلتفرم جامع ارائه وب‌سرویس** است که سرویس های متعددی را با **استاندارد واحد** و **پایداری بالا** از طریق **یک کلید یکپارچه** در اختیار شما می‌گذارد.
+پلتفرم ابری **api.ir** وب‌سرویس‌های **احراز هویت، استعلام هویتی و بانکی، کد تایید (OTP) و پیامک** را یکجا و با **یک کلید یکپارچه** در اختیار کسب‌وکار شما می‌گذارد. همه‌ی سرویس‌ها **ساختار RESTful یکسان** دارند؛ یک بار متصل می‌شوید و هر قابلیت تازه را با چند خط کد به نرم‌افزارتان اضافه می‌کنید. با **پایداری بالای ۹۹.۹٪**، زیرساختی مطمئن برای رشد کسب‌وکارتان دارید. همین امروز بدون هزینه‌ی اولیه شروع کنید و فقط به اندازه‌ی مصرف بپردازید.
 
 ### ویژگی‌های کلیدی
 
@@ -44,914 +44,1098 @@ SDK رسمی وردپرس **api.ir** — کتابخانه‌ای ساده و ب�
 
 ## ۲. ثبت‌نام و دریافت کلید
 
-1. **ثبت‌نام**: حساب کاربری خود را در `https://p.api.ir` بسازید — رایگان و **بدون هزینه‌ی اولیه**.
-2. **ساخت کلید**: وارد پنل `https://p.api.ir` شوید و کلید API بسازید. هر حساب **۵ کلید رایگان** و اتصال **۵ نرم‌افزار یا پلتفرم** دارد؛ کلید **آنی و لحظه‌ای** فعال می‌شود و **مدیریت IP و محدودیت برای هر کلید** از همان پنل انجام می‌شود.
-3. **قرار دادن کلید در SDK**: کلید را کپی کنید و با `define('APIIR_TOKEN', '...')` در `wp-config.php` (یا `config.php`) تعریف کنید، سپس به بخش ۳ «شروع سریع» بروید. اعتبار حساب و **لاگ همه‌ی فراخوانی‌ها** نیز در همان پنل `https://p.api.ir` دیده می‌شود (**پرداخت به‌ازای مصرف**).
+1. **ثبت‌نام:** در پنل کاربری `https://p.api.ir` حساب رایگان بسازید؛ هزینه‌ی اولیه ندارد.
+2. **ساخت کلید:** در همان پنل یک کلید API بسازید. هر حساب **۵ کلید رایگان** دارد، کلید **آنی** فعال می‌شود و برای هر کلید می‌توانید **محدودیت IP** تعیین کنید.
+3. **قرار دادن کلید در SDK:** کلید را کپی کنید و در فایل `wp-config.php` سایت قرار دهید، سپس به بخش ۳ بروید. اعتبار حساب و لاگ همه‌ی فراخوانی‌ها در همان پنل دیده می‌شود.
 
-> برای هر سایت یک کلید مجزا بسازید و پس از تحویل پروژه کلید را حذف کنید تا مالک سایت کلید خودش را بسازد.
+> برای هر نرم‌افزار یک کلید مجزا بسازید و پس از تحویل پروژه کلید را حذف کنید.
 
 ---
 
-## ۳. شروع سریع — افزودن SDK به افزونه‌ی خودتان
+## ۳. شروع سریع
 
-> **این SDK افزونه نیست و از پیشخوان وردپرس نصب نمی‌شود.** یک پوشه‌ی کتابخانه‌ای است که داخل افزونه (یا قالب) خودتان کپی و `require` می‌کنید. هیچ صفحه‌ی تنظیمات، منو یا hook خودکاری ندارد.
+**پیش‌نیاز:** وردپرس نسخه‌ی 6 به بالا و PHP نسخه‌ی 7.4 به بالا
 
-**پیش‌نیاز:** وردپرس ۶ به بالا و PHP 7.4 به بالا. هیچ افزونه یا کتابخانه‌ی دیگری لازم نیست.
+1. پوشه‌ی `apiir` را از مخزن یا فایل Release دریافت کنید و داخل پوشه‌ی افزونه‌ی خود بگذارید.
+2. سه تنظیم SDK را در `wp-config.php` بنویسید تا با به‌روزرسانی SDK حفظ شوند:
 
-1. **ثبت‌نام و ساخت کلید** در `https://p.api.ir` (بخش ۲).
-2. **کپی پوشه‌ی `apiir/`** داخل پوشه‌ی افزونه‌ی خودتان (مثلاً `wp-content/plugins/my-plugin/apiir/`).
-3. **تعریف `APIIR_TOKEN`** در `wp-config.php` (توصیه‌ی ما) یا ویرایش `apiir/config.php`:
+</div>
 
-   ```php
-   // wp-config.php
-   define('APIIR_TOKEN', 'کلید شما از پنل p.api.ir');
-   define('APIIR_TIMEOUT', 30);        // اختیاری — مهلت سراسری سرویس‌های سبک (ثانیه)
-   define('APIIR_SSL_VERIFY', true);   // اختیاری — پیش‌فرض true؛ خاموش نکنید
-   ```
+```php
+define('APIIR_TOKEN', 'YOUR_API_TOKEN');
+define('APIIR_TIMEOUT', 90);
+define('APIIR_SSL_VERIFY', true);
+```
 
-4. **اجرای نمونه کد شروع سریع** (زیر).
+<div dir="rtl">
 
-این سه ثابت — `APIIR_TOKEN`، `APIIR_TIMEOUT` و `APIIR_SSL_VERIFY` — کنار هم در `wp-config.php` (یا `config.php`) تعریف می‌شوند. `timeout` علاوه بر آن، در هر فراخوانی با آرگومان آخر تابع قابل تغییر است.
+3. نمونه‌ی زیر را در افزونه‌ی خود، داخل یک hook یا shortcode، به کار ببرید.
 
 ### نمونه کد شروع سریع
 
-استفاده‌ی واقعی از سرویس شاهکار داخل یک شورت‌کد وردپرس. این کد بدون هیچ تغییری (جز تعریف `APIIR_TOKEN`) داخل افزونه‌ی شما اجرا می‌شود:
+این نمونه بررسی می‌کند که کد ملی و شماره موبایل متعلق به یک نفر باشند:
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/shahkar.php';
 
-add_shortcode('apiir_shahkar_demo', function () {
-    $result = apiir_shahkar('0010007700', '09120000000');
+$result = apiir_shahkar('0010007700', '09120000000', false);
 
-    if (!$result['success']) {
-        return 'خطا: ' . esc_html($result['message']);
-    }
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
 
-    return $result['data'] === true ? 'تطابق دارد' : 'تطابق ندارد';
-});
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
+
+<div dir="rtl">
 
 ### احراز هویت
 
-احراز هویت با استاندارد **Bearer Token** انجام می‌شود. کلید از پنل کاربری `https://p.api.ir` ساخته می‌شود (۵ کلید رایگان برای هر حساب). شما فقط `APIIR_TOKEN` را در `wp-config.php` (یا `config.php`) تعریف می‌کنید و SDK آن را به‌صورت خودکار در هدر `Authorization: Bearer {token}` همه‌ی درخواست‌ها قرار می‌دهد. **هیچ تابع سرویسی پارامتر توکن ندارد.**
+کلید را در پنل `https://p.api.ir` بسازید و در ثابت `APIIR_TOKEN` فایل `wp-config.php` یا `config.php` قرار دهید. برای هر سایت یک کلید جدا بسازید. SDK آن را در هدر `Authorization` همه‌ی درخواست‌ها می‌فرستد و هیچ سرویسی پارامتر کلید ندارد. کلید تنظیم‌نشده یا نامعتبر، خروجی ناموفق با کد `401` می‌دهد. کلید را فقط سمت سرور نگه دارید.
 
-- کلید نامعتبر یا تنظیم‌نشده با `success = false` و `code = 401` برمی‌گردد (بخش ۹).
-- محدودیت IP برای هر کلید از همان پنل قابل تنظیم است؛ IP خروجی سایت خود را با سرویس `MyIP` بگیرید.
-- توکن هرگز نباید به JavaScript یا پاسخ REST برسد (بخش ۱۰).
+### تنظیم Timeout
 
-### مهلت پاسخ (timeout)
+مقدار سراسری **۹۰ ثانیه** است و با ثابت `APIIR_TIMEOUT` در فایل `wp-config.php` یا `config.php` تغییر می‌کند. برای تغییر آن در یک فراخوانی، آرگومان آخر سرویس را بر حسب ثانیه بدهید:
 
-`APIIR_TIMEOUT` (ثانیه) مهلت سراسری سرویس‌های سبک است و مثل توکن از `wp-config.php` قابل بازنویسی است (پیش‌فرض ۳۰ ثانیه). هر سرویس پیش‌فرض مخصوص خودش را در امضای تابع دارد:
-
-| رده | پیش‌فرض | سرویس‌ها |
-|---|---|---|
-| استعلام سبک | `APIIR_TIMEOUT` (۳۰ ثانیه) | همه‌ی سرویس‌های دیگر |
-| پردازش هوش مصنوعی / پاسخ حاوی تصویر | ۶۰ ثانیه | `ChatGPT`، `TextToSpeech`، `PersonData` |
-| ارسال ویدئوی Base64 / ارسال گروهی | ۱۲۰ ثانیه | `VideoVerify`، `Call`، `SendSms` |
-
-در هر فراخوانی می‌توانید مهلت را با **آرگومان آخر** تابع تغییر دهید:
+</div>
 
 ```php
-$result = apiir_shahkar('0010007700', '09120000000', false, 10); // ۱۰ ثانیه فقط برای این فراخوانی
+$result = apiir_shahkar('0010007700', '09120000000', false, 20);
 ```
 
-وقتی مهلت تمام شود، خروجی همان آرایه‌ی استاندارد با `success = false` و متن خطا در `message` است؛ هیچ استثنا یا `wp_die` ای رخ نمی‌دهد.
+<div dir="rtl">
+
+با پایان این زمان، خروجی ناموفق است و دلیل آن در `message` می‌آید؛ هیچ استثنایی پرتاب نمی‌شود.
 
 ### اعتبارسنجی SSL
 
-`APIIR_SSL_VERIFY` پیش‌فرض `true` است و گواهی سرور `s.api.ir` را از طریق آرگومان `sslverify` تابع `wp_remote_post` بررسی می‌کند. این تنظیم **سراسری** است، فقط در `core.php` خوانده می‌شود، برای همه‌ی توابع یکسان اعمال می‌شود و به‌ازای هر فراخوانی قابل تغییر نیست.
+مقدار `APIIR_SSL_VERIFY` پیش‌فرض فعال است و برای همه‌ی سرویس‌ها یکسان اعمال می‌شود. راه‌حل درست خطای گواهی، به‌روزرسانی گواهی‌های ریشه‌ی هاست است.
 
-> **هشدار:** خاموش کردن اعتبارسنجی SSL امنیت ارتباط را از بین می‌برد. فقط اگر هاست شما خطای گواهی می‌دهد و **فقط به‌صورت موقت** آن را `false` کنید. راه‌حل درست، به‌روزرسانی گواهی‌های هاست (بسته‌ی CA) است.
+> **هشدار:** خاموش کردن اعتبارسنجی SSL کلید و داده‌های شما را در معرض شنود قرار می‌دهد. فقط به‌صورت موقت و برای عیب‌یابی از آن استفاده کنید.
 
 ---
 
 ## ۴. قرارداد خروجی
 
-هر تابع سرویس **همیشه** یک آرایه با همین چهار کلید برمی‌گرداند:
+همه‌ی سرویس‌ها در هر شرایطی یک آرایه با این چهار عضو برمی‌گردانند:
 
-| کلید | نوع | توضیح |
+| عضو | نوع | معنا |
 |---|---|---|
-| `success` | `bool` | فقط وقتی `true` است که سرویس هم `true` برگردانده باشد |
-| `code` | `int` | فیلد `code` سرویس (در خطای اتصال `0`) |
-| `message` | `string\|null` | پیام سرویس؛ در حالت خطا **هرگز خالی نیست** |
-| `data` | `mixed\|null` | فیلد `data` سرویس؛ آبجکت‌ها به‌صورت **آرایه‌ی انجمنی** PHP برمی‌گردند |
+| `success` | `bool` | فقط وقتی `true` است که سرویس موفق اعلام کرده باشد |
+| `code` | `int` | کد سرویس؛ پیش از دریافت پاسخ `0` |
+| `message` | `string` یا `null` | پیام سرویس یا دلیل خطا؛ اگر سرویس پیامی نفرستد خالی است |
+| `data` | هر نوع یا `null` | نتیجه‌ی سرویس؛ در حالت خطا معمولاً خالی |
 
 > **همیشه اول `success` را بررسی کنید، سپس در صورت `null` نبودن `data`، مقدار آن را بخوانید.**
 
-الگوی استاندارد مدیریت خطا:
+الگوی استاندارد استفاده:
+
+</div>
 
 ```php
-$result = apiir_iban_info('IR820540102680020817909002');
+$result = apiir_shahkar('0010007700', '09120000000', false);
 
 if (!$result['success']) {
-    return 'خطا: ' . esc_html($result['message']) . ' (code: ' . (int)$result['code'] . ')';
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
 
-$name = $result['data']['name'] ?? '';
+$data = $result['data'];
 ```
 
-در هر شرایطی — خطای شبکه، مهلت پاسخ، خطای SSL، پاسخ غیر ۲۰۰، پاسخ غیرقابل تبدیل — همین آرایه برمی‌گردد و **هیچ استثنایی پرتاب نمی‌شود**. اگر خطایی رخ داده باشد، متن آن در `message` است. افزونه‌ی شما هرگز به `try/catch` نیاز ندارد.
+<div dir="rtl">
+
+موفق بودن یعنی درخواست پردازش شده است، نه مثبت بودن نتیجه. در سرویس‌های تطبیق، `success` برابر `true` و `data` برابر `false` یعنی «تطابق ندارد».
 
 ---
 
 ## ۵. فهرست کامل وب‌سرویس‌ها
 
-همه‌ی وب‌سرویس‌ها به همان ترتیب OpenAPI (`https://s.api.ir/json`). هر سرویس یک فایل و یک تابع دارد؛ فقط فایل سرویس مورد نیاز خود را `require` کنید.
+همه‌ی ۷۲ سرویس به ترتیب مستندات رسمی:
 
 | سرویس | نام فارسی | شرح مختصر | پیاده‌سازی |
 |---|---|---|---|
-| Echo | Echo | سرویس تست رایگان با ساختار پاسخ یکسان با سایر وب‌سرویس‌ها | [echo.php](services/echo.php) |
-| Shahkar | احراز هویت شاهکار | تطبیق کد ملی با شماره موبایل (رمزشده، با پشتیبانی اشخاص حقوقی) | [shahkar.php](services/shahkar.php) |
-| ShahkarLite | احراز هویت شاهکار Lite | نسخه‌ی سبک شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک | [shahkar-lite.php](services/shahkar-lite.php) |
-| ShahkarPro | احراز هویت شاهکار Pro | شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ | [shahkar-pro.php](services/shahkar-pro.php) |
-| PersonInfo | استعلام مشخصات هویتی | مشخصات هویتی و وضعیت حیات فرد از ثبت احوال با کد ملی و تاریخ تولد | [person-info.php](services/person-info.php) |
-| PersonData | استعلام مشخصات هویتی 2 | مشخصات هویتی، وضعیت حیات و عکس کارت ملی از ثبت احوال | [person-data.php](services/person-data.php) |
-| CardMatch | تطبیق کد ملی با کارت بانکی | اطمینان از تعلق کارت بانکی به کد ملی مشتری | [card-match.php](services/card-match.php) |
-| CardMobileMatch | تطبیق کارت بانکی با موبایل | اطمینان از تعلق کارت بانکی به شماره موبایل مشتری | [card-mobile-match.php](services/card-mobile-match.php) |
-| IbanMatch | تطبیق کد ملی با شبا | اطمینان از تعلق شماره شبا به کد ملی مشتری | [iban-match.php](services/iban-match.php) |
-| IbanMatchPro | تطبیق کد ملی با شبا پرو (سیاح) | تطبیق شبا و کد ملی بدون تاریخ تولد، مناسب KYC و پرداخت | [iban-match-pro.php](services/iban-match-pro.php) |
-| Call | وب سرویس تماس تلفنی | پخش پیام صوتی از طریق تماس با فهرستی از شماره‌های ثابت و همراه | [call.php](services/call.php) |
-| CallOTP | وب سرویس OTP تلفنی | اعلام کد یک‌بارمصرف از طریق تماس تلفنی؛ پشتیبان ارسال پیامکی | [call-otp.php](services/call-otp.php) |
-| CallOTPalt | وب سرویس OTP تلفنی alt | OTP تلفنی روی شبکه‌ی مجزا؛ پشتیبان سرویس CallOTP | [call-otp-alt.php](services/call-otp-alt.php) |
-| SmsOTP | وب سرویس OTP پیامکی | ارسال کد یا رمز پیامکی به همه‌ی شماره‌ها با خط ۸ رقمی | [sms-otp.php](services/sms-otp.php) |
-| SendSms | ارسال پیامک خدماتی | ارسال انواع پیامک به فهرستی از شماره‌ها با خط اختصاصی و خدماتی | [send-sms.php](services/send-sms.php) |
-| VideoVerifySpeechText | دریافت متن تصادفی ورودی احراز ویدئویی | تولید متن تصادفی برای خواندن در احراز ویدئویی | [video-verify-speech-text.php](services/video-verify-speech-text.php) |
-| VideoVerify | احراز ویدئویی بایومتریک | تطبیق ویدئوی سلفی با هویت و کارت ملی، زنده‌سنجی و تطبیق گفتار | [video-verify.php](services/video-verify.php) |
-| Enamad | استعلام دارنده اینماد | استعلام وضعیت نماد اعتماد الکترونیکی یک دامنه | [enamad.php](services/enamad.php) |
-| IsHoliday | استعلام تعطیلی امروز | تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها | [is-holiday.php](services/is-holiday.php) |
-| Wallpaper | وب سرویس بگراند پویا برنامه | تصویر پس‌زمینه‌ی روزانه از سراسر جهان برای نرم‌افزار و سایت | [wallpaper.php](services/wallpaper.php) |
-| IPLocation | وب سرویس تشخیص موقعیت IP | دریافت موقعیت جغرافیایی و مشخصات شبکه‌ی یک IP | [ip-location.php](services/ip-location.php) |
-| CheckEmail | اعتبار سنجی ایمیل | بررسی صحت آدرس و فعال بودن یک ایمیل | [check-email.php](services/check-email.php) |
-| IPIsIran | وب سرویس تشخیص IP ایرانی | تشخیص ایرانی بودن IP کاربر | [ip-is-iran.php](services/ip-is-iran.php) |
-| MyIP | وب سرویس دریافت IP برنامه (کلاینت) | دریافت IP خروجی برنامه؛ مناسب بررسی اتصال و محدودیت IP کلید | [my-ip.php](services/my-ip.php) |
-| BankAccountInfo | استعلام شبا با شماره حساب | دریافت شماره شبا و مالکان یک شماره حساب بانکی | [bank-account-info.php](services/bank-account-info.php) |
-| BankCardInfo | استعلام مشخصات کارت بانکی | دریافت نام دارنده، شبا و شماره حساب از شماره کارت | [bank-card-info.php](services/bank-card-info.php) |
-| CardInfo | استعلام نام مالک کارت بانکی | دریافت نام صاحب یک کارت بانکی | [card-info.php](services/card-info.php) |
-| CardToIban | سرویس تبدیل کارت به شبا | دریافت شبا، نام دارنده و نام بانک از شماره کارت | [card-to-iban.php](services/card-to-iban.php) |
-| IbanInfo | استعلام نام دارنده شبا | دریافت نام دارنده، نام بانک و وضعیت فعال بودن شبا | [iban-info.php](services/iban-info.php) |
-| CompanyInfo | استعلام شخص حقوقی | اطلاعات ثبتی شرکت، موسسه یا سازمان با شناسه ملی | [company-info.php](services/company-info.php) |
-| CompanyMembers | استعلام اعضای هیئت مدیره | فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها | [company-members.php](services/company-members.php) |
-| CompanyNewspapers | استعلام اگهی های روزنامه رسمی | آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی و محلی | [company-newspapers.php](services/company-newspapers.php) |
-| CompanySignatories | استعلام صاحبین حق امضا شرکت‌ها | فهرست افراد دارای حق امضا در شرکت طبق روزنامه رسمی | [company-signatories.php](services/company-signatories.php) |
-| TaxRecords | استعلام پرونده ها مالیاتی | پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی یا حقوقی | [tax-records.php](services/tax-records.php) |
-| GeoToAddress | تبدیل لوکیشن به آدرس | دریافت استان، شهر و آدرس از مختصات جغرافیایی | [geo-to-address.php](services/geo-to-address.php) |
-| PostalCodeInfo | سرویس استعلام کدپستی | دریافت آدرس دقیق یک کد پستی از پست | [postal-code-info.php](services/postal-code-info.php) |
-| PostalCodePro | سرویس استعلام کدپستی نسخه Pro | آدرس دقیق کد پستی به‌همراه لوکیشن و لینک نقشه | [postal-code-pro.php](services/postal-code-pro.php) |
-| PostalTracking | سرویس رهیگیری بسته پستی | وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری | [postal-tracking.php](services/postal-tracking.php) |
-| PostalCodeLocation | سرویس دریافت لوکیشن با کدپستی | دریافت مختصات جغرافیایی و لینک نقشه از کد پستی | [postal-code-location.php](services/postal-code-location.php) |
-| ChatGPT | وب سرویس Chat GPT | دسترسی به GPT نسخه‌ی ۴ برای پردازش متن | [chat-gpt.php](services/chat-gpt.php) |
-| TextToSpeech | تبدیل متن به صوت با هوش مصنوعی بومی | تبدیل متن کوتاه به صوت با هوش مصنوعی؛ کارکرد در اینترنت ملی | [text-to-speech.php](services/text-to-speech.php) |
-| Sana | استعلام سامانه ثنا | بررسی داشتن یا نداشتن شماره ثنا با کد ملی یا شناسه ملی | [sana.php](services/sana.php) |
-| UnpaidCheque | استعلام تعداد چک برگشتی | تعداد و مبلغ چک‌های برگشتی فرد (سطح ۲) | [unpaid-cheque.php](services/unpaid-cheque.php) |
-| UnpaidChequeLite | استعلام تعداد چک برگشتی Lite | فقط تعداد چک‌های برگشتی فرد (نسخه‌ی سبک) | [unpaid-cheque-lite.php](services/unpaid-cheque-lite.php) |
-| UnpaidChequePro | استعلام تعداد چک برگشتی پرو | تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه‌ی برگشت‌دهنده | [unpaid-cheque-pro.php](services/unpaid-cheque-pro.php) |
-| ChequeColor | استعلام رنگ چک صیادی | وضعیت اعتباری صادرکننده‌ی چک به‌صورت رنگ (سفید تا قرمز) | [cheque-color.php](services/cheque-color.php) |
-| ChequeInfo | استعلام مشخصات چک صیادی | اطلاعات کامل چک صیادی با شناسه‌ی چک | [cheque-info.php](services/cheque-info.php) |
-| License | استعلام اعتبار مجوز شغلی | اعتبار مجوز شغلی (پروانه کسب) شخصی یا شرکتی | [license.php](services/license.php) |
-| MedicalLicense | استعلام اعتبار پروانه پزشکی | اعتبار پروانه پزشکی و فهرست مجوزها با کد نظام پزشکی | [medical-license.php](services/medical-license.php) |
-| ActiveLoans | استعلام تسهیلات فعال بانکی | تعداد و مبالغ تسهیلات فعال، معوق و سررسیدگذشته‌ی مشتری | [active-loans.php](services/active-loans.php) |
-| PassportStatus | استعلام وضعیت پاسپورت | اعتبار و وضعیت گذرنامه‌ی فرد با کد ملی و موبایل | [passport-status.php](services/passport-status.php) |
-| DrivingScore | استعلام نمره منفی گواهینامه | نمرات منفی و تعداد خلافی ثبت‌شده روی گواهینامه | [driving-score.php](services/driving-score.php) |
-| DrivingLisense | استعلام گواهینامه رانندگی قدیم | بررسی اعتبار گواهینامه‌ی رانندگی (نسخه‌ی قدیم) | [driving-lisense.php](services/driving-lisense.php) |
-| DrivingLicense | استعلام گواهینامه رانندگی جدید | بررسی اعتبار گواهینامه‌ی رانندگی (نسخه‌ی جدید) | [driving-license.php](services/driving-license.php) |
-| MilitaryStatus | استعلام خدمت سربازی | وضعیت نظام وظیفه‌ی فرد برای فرآیندهای استخدامی و اداری | [military-status.php](services/military-status.php) |
-| ActivePlates | استعلام پلاک های فعال | فهرست پلاک‌های فعال و فک‌شده‌ی فرد با کد ملی و موبایل | [active-plates.php](services/active-plates.php) |
-| PlateHistory | استعلام تاریخچه پلاک | تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک | [plate-history.php](services/plate-history.php) |
-| VehicleCard | استعلام کارت و سند خودرو | اعتبار کارت خودرو و سند مالکیت برای جلوگیری از جعل | [vehicle-card.php](services/vehicle-card.php) |
-| VehicleInfo | استعلام مشخصات و مدل خودرو | شماره موتور، شاسی، VIN و مدل خودرو با کد ملی و پلاک | [vehicle-info.php](services/vehicle-info.php) |
-| VehicleViolation | وب سرویس استعلام خلافی خودرو | فهرست و مبلغ کل خلافی‌های خودرو | [vehicle-violation.php](services/vehicle-violation.php) |
-| NationalityStatus | استعلام وضعیت اتباع | اعتبار و اطلاعات کارت اتباع از مراجع انتظامی | [nationality-status.php](services/nationality-status.php) |
-| WatterBill | وب سرویس قبض آب | مبلغ و شناسه پرداخت قبض آب با شناسه قبض | [watter-bill.php](services/watter-bill.php) |
-| WatterBillInfo | وب سرویس قبض آب با جزئیات | قبض آب همراه با مشخصات مشترک و کنتور | [watter-bill-info.php](services/watter-bill-info.php) |
-| GasBill | وب سرویس قبض گاز | مبلغ و شناسه پرداخت قبض گاز با شناسه قبض | [gas-bill.php](services/gas-bill.php) |
-| GasBillInfo | وب سرویس قبض گاز با جزئیات | قبض گاز همراه با مشخصات اشتراک و کنتور | [gas-bill-info.php](services/gas-bill-info.php) |
-| PowerBill | وب سرویس قبض برق | مبلغ و شناسه پرداخت قبض برق با شناسه قبض | [power-bill.php](services/power-bill.php) |
-| PowerBillInfo | وب سرویس قبض برق با جزئیات | قبض برق همراه با مشخصات مشترک و کنتور | [power-bill-info.php](services/power-bill-info.php) |
+| `Echo` | Echo | تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها | [echo.php](services/echo.php) |
+| `Shahkar` | احراز هویت شاهکار | تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی | [shahkar.php](services/shahkar.php) |
+| `ShahkarLite` | احراز هویت شاهکار Lite | نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک | [shahkar-lite.php](services/shahkar-lite.php) |
+| `ShahkarPro` | احراز هویت شاهکار Pro | نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ | [shahkar-pro.php](services/shahkar-pro.php) |
+| `PersonInfo` | استعلام مشخصات هویتی | استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد | [person-info.php](services/person-info.php) |
+| `PersonData` | استعلام مشخصات هویتی 2 | استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی | [person-data.php](services/person-data.php) |
+| `CardMatch` | تطبیق کد ملی با کارت بانکی | اطمینان از تعلق کارت بانکی به کد ملی مشتری | [card-match.php](services/card-match.php) |
+| `CardMobileMatch` | تطبیق کارت بانکی با موبایل | اطمینان از تعلق کارت بانکی به شماره موبایل مشتری | [card-mobile-match.php](services/card-mobile-match.php) |
+| `IbanMatch` | تطبیق کد ملی با شبا | اطمینان از تعلق شماره شبا به کد ملی مشتری | [iban-match.php](services/iban-match.php) |
+| `IbanMatchPro` | تطبیق کد ملی با شبا پرو (سیاح) | تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح) | [iban-match-pro.php](services/iban-match-pro.php) |
+| `Call` | وب سرویس تماس تلفنی | برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها | [call.php](services/call.php) |
+| `CallOTP` | وب سرویس OTP تلفنی | اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک | [call-otp.php](services/call-otp.php) |
+| `CallOTPalt` | وب سرویس OTP تلفنی alt | اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP | [call-otp-alt.php](services/call-otp-alt.php) |
+| `SmsOTP` | وب سرویس OTP پیامکی | ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها | [sms-otp.php](services/sms-otp.php) |
+| `SendSms` | ارسال پیامک خدماتی | ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها | [send-sms.php](services/send-sms.php) |
+| `VideoVerify` | احراز ویدئویی بایومتریک | احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار | [video-verify.php](services/video-verify.php) |
+| `Enamad` | استعلام دارنده اینماد | استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت | [enamad.php](services/enamad.php) |
+| `EducationalExemption` | استعلام معافیت تحصیلی | استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن | [educational-exemption.php](services/educational-exemption.php) |
+| `IsHoliday` | استعلام تعطیلی امروز | تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها | [is-holiday.php](services/is-holiday.php) |
+| `VehicleInfoOtp` | سرویس رمز OTP دریافت مشخصات و مدل خودرو | ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo` | [vehicle-info-otp.php](services/vehicle-info-otp.php) |
+| `VehicleInfo` | احراز مالکیت و مشخصات و مدل خودرو | استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک | [vehicle-info.php](services/vehicle-info.php) |
+| `Wallpaper` | وب سرویس بگراند پویا برنامه | دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت | [wallpaper.php](services/wallpaper.php) |
+| `IPLocation` | وب سرویس تشخیص موقعیت IP | دریافت موقعیت جغرافیایی یک IP | [ip-location.php](services/ip-location.php) |
+| `CheckEmail` | اعتبار سنجی ایمیل | استعلام صحت آدرس و فعال بودن یک ایمیل | [check-email.php](services/check-email.php) |
+| `IPIsIran` | وب سرویس تشخیص IP ایرانی | تشخیص ایرانی بودن IP کاربر | [ip-is-iran.php](services/ip-is-iran.php) |
+| `MyIP` | وب سرویس دریافت IP برنامه (کلاینت) | دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها | [my-ip.php](services/my-ip.php) |
+| `BankAccountInfo` | استعلام شبا با شماره حساب | استعلام شماره شبای متعلق به یک شماره حساب بانکی | [bank-account-info.php](services/bank-account-info.php) |
+| `BankCardInfo` | استعلام مشخصات کارت بانکی | استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت | [bank-card-info.php](services/bank-card-info.php) |
+| `CardInfo` | استعلام نام مالک کارت بانکی | استعلام نام صاحب یک کارت بانکی | [card-info.php](services/card-info.php) |
+| `CardToIban` | سرویس تبدیل کارت به شبا | دریافت مشخصات شبای یک کارت بانکی | [card-to-iban.php](services/card-to-iban.php) |
+| `IbanInfo` | استعلام نام دارنده شبا | استعلام نام شخص، نام بانک و فعال بودن شبا | [iban-info.php](services/iban-info.php) |
+| `CompanyInfo` | استعلام شخص حقوقی | استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی | [company-info.php](services/company-info.php) |
+| `CompanyMembers` | استعلام اعضای هیئت مدیره | فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها | [company-members.php](services/company-members.php) |
+| `CompanyNewspapers` | استعلام اگهی های روزنامه رسمی | استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی | [company-newspapers.php](services/company-newspapers.php) |
+| `CompanySignatories` | استعلام صاحبین حق امضا شرکت‌ها | فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی | [company-signatories.php](services/company-signatories.php) |
+| `TaxRecords` | استعلام پرونده ها مالیاتی | استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی | [tax-records.php](services/tax-records.php) |
+| `GeoToAddress` | تبدیل لوکیشن به آدرس | تبدیل مختصات جغرافیایی به استان، شهر و آدرس | [geo-to-address.php](services/geo-to-address.php) |
+| `PostalCodeInfo` | سرویس استعلام کدپستی | استعلام آدرس دقیق یک کد پستی از پست | [postal-code-info.php](services/postal-code-info.php) |
+| `PostalCodePro` | سرویس استعلام کدپستی نسخه Pro | استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی | [postal-code-pro.php](services/postal-code-pro.php) |
+| `PostalTracking` | سرویس رهیگیری بسته پستی | پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری | [postal-tracking.php](services/postal-tracking.php) |
+| `PostalCodeLocation` | سرویس دریافت لوکیشن با کدپستی | دریافت موقعیت جغرافیایی یک کد پستی | [postal-code-location.php](services/postal-code-location.php) |
+| `ChatGPT` | وب سرویس Chat GPT | دسترسی به GPT نسخه ۴ برای پردازش متن | [chat-gpt.php](services/chat-gpt.php) |
+| `TextToSpeech` | تبدیل متن به صوت با هوش مصنوعی بومی | تبدیل متن کوتاه به صوت با هوش مصنوعی بومی | [text-to-speech.php](services/text-to-speech.php) |
+| `Sana` | استعلام سامانه ثنا | استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی | [sana.php](services/sana.php) |
+| `UnpaidCheque` | استعلام تعداد چک برگشتی | استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲) | [unpaid-cheque.php](services/unpaid-cheque.php) |
+| `UnpaidChequeLite` | استعلام تعداد چک برگشتی Lite | استعلام فقط تعداد چک‌های برگشتی فرد | [unpaid-cheque-lite.php](services/unpaid-cheque-lite.php) |
+| `UnpaidChequePro` | استعلام تعداد چک برگشتی پرو | استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه | [unpaid-cheque-pro.php](services/unpaid-cheque-pro.php) |
+| `ChequeColor` | استعلام رنگ چک صیادی | استعلام رنگ چک صیادی برای سنجش ریسک معامله | [cheque-color.php](services/cheque-color.php) |
+| `ChequeInfo` | استعلام مشخصات چک صیادی | استعلام مشخصات کامل چک صیادی با شناسه چک | [cheque-info.php](services/cheque-info.php) |
+| `License` | استعلام اعتبار مجوز شغلی | استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری | [license.php](services/license.php) |
+| `MedicalLicense` | استعلام اعتبار پروانه پزشکی | استعلام اعتبار پروانه پزشکی | [medical-license.php](services/medical-license.php) |
+| `ActiveLoans` | استعلام تسهیلات فعال بانکی | استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات | [active-loans.php](services/active-loans.php) |
+| `PassportStatus` | استعلام وضعیت پاسپورت | استعلام اعتبار و وضعیت گذرنامه‌ی فرد | [passport-status.php](services/passport-status.php) |
+| `DrivingScore` | استعلام نمره منفی گواهینامه | استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی | [driving-score.php](services/driving-score.php) |
+| `DrivingLicense` | استعلام گواهینامه رانندگی جدید | استعلام اعتبار گواهینامه رانندگی (نسخه جدید) | [driving-license.php](services/driving-license.php) |
+| `MilitaryStatus` | استعلام خدمت سربازی | استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد | [military-status.php](services/military-status.php) |
+| `ActivePlatesPro` | استعلام پلاک های فعال پرو | فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری | [active-plates-pro.php](services/active-plates-pro.php) |
+| `ActivePlates` | استعلام پلاک های فعال | فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ | [active-plates.php](services/active-plates.php) |
+| `PlateHistory` | استعلام تاریخچه پلاک | تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک | [plate-history.php](services/plate-history.php) |
+| `VehicleDocument` | استعلام کارت و سند خودرو | استعلام وضعیت کارت خودرو و سند مالکیت | [vehicle-document.php](services/vehicle-document.php) |
+| `TechnicalInspection` | وب سرویس معاینه فنی خودرو | استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن | [technical-inspection.php](services/technical-inspection.php) |
+| `VehicleViolationSummary` | وب سرویس استعلام جمعی خلافی خودرو | استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت | [vehicle-violation-summary.php](services/vehicle-violation-summary.php) |
+| `VehicleViolation` | وب سرویس استعلام خلافی خودرو | استعلام خلافی‌های خودرو با جزئیات هر تخلف | [vehicle-violation.php](services/vehicle-violation.php) |
+| `NationalityStatus` | استعلام وضعیت اتباع | استعلام اعتبار کارت اتباع از مراجع انتظامی | [nationality-status.php](services/nationality-status.php) |
+| `WatterBill` | وب سرویس قبض آب | بررسی وضعیت پرداخت و بدهی قبض آب | [watter-bill.php](services/watter-bill.php) |
+| `WatterBillInfo` | وب سرویس قبض آب با جزئیات | وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک | [watter-bill-info.php](services/watter-bill-info.php) |
+| `GasBill` | وب سرویس قبض گاز | بررسی وضعیت پرداخت و بدهی قبض گاز | [gas-bill.php](services/gas-bill.php) |
+| `GasBillInfo` | وب سرویس قبض گاز با جزئیات | وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک | [gas-bill-info.php](services/gas-bill-info.php) |
+| `PowerBill` | وب سرویس قبض برق | بررسی وضعیت پرداخت و بدهی قبض برق | [power-bill.php](services/power-bill.php) |
+| `PowerBillInfo` | وب سرویس قبض برق با جزئیات | وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک | [power-bill-info.php](services/power-bill-info.php) |
+| `MobileBill` | وب سرویس قبض موبایل | بررسی وضعیت پرداخت و بدهی قبض موبایل | [mobile-bill.php](services/mobile-bill.php) |
+| `TelBill` | وب سرویس قبض تلفن ثابت | بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت | [tel-bill.php](services/tel-bill.php) |
+
 ---
 
 ## ۶. راهنمای هر سرویس
 
-نام تابع هر سرویس `apiir_` + نام سرویس به snake_case است (مثلاً `SmsOTP` → `apiir_sms_otp`). پارامتر اختیاری `$timeout` آخرین آرگومان همه‌ی توابع است و در جدول‌های زیر تکرار نشده است (بخش ۳، «مهلت پاسخ»). خروجی `data` از نوع object/array به‌صورت آرایه‌ی انجمنی PHP برمی‌گردد.
+همه‌ی سرویس‌ها به‌جز `Echo` از اعتبار حساب مصرف می‌کنند. فایل هر سرویس مستقل است؛ فقط فایل همان سرویس را وارد و کد را داخل hook، shortcode یا endpoint افزونه‌ی خود اجرا کنید.
 
 ### Echo — Echo
 
-تست، دیباگ و پیاده‌سازی اولیه به‌صورت رایگان؛ ساختار پاسخ با سایر وب‌سرویس‌ها یکسان است.
+تست و پیاده‌سازی رایگان با ساختاری یکسان با سایر وب‌سرویس‌ها.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `name` | string | بله | نام شما؟ | `علی` |
+| `name` | رشته | بله | نام شما | `علی` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/echo.php';
 
 $result = apiir_echo('علی');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['greeting']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['greeting']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "greeting": "سلام علی",
-  "job": "برنامه‌نویس",
-  "quirks": ["نمونه ۱", "نمونه ۲"],
-  "tokenStatus": true
+  "job": "Developer",
+  "quirks": [
+    "..."
+  ],
+  "tokenStatus": false
 }
 ```
 
-**نکته:** این سرویس هزینه ندارد و برای بررسی صحت کلید مناسب است؛ فیلد `tokenStatus` وضعیت کلید شما را نشان می‌دهد.
+<div dir="rtl">
 
----
+**نکته:** این سرویس رایگان است و برای بررسی اتصال و کلید پیش از پیاده‌سازی مناسب است (بخش ۸).
 
-### Shahkar — احراز هویت شاهکار
+### احراز هویت شاهکار — Shahkar
 
-تطبیق کد ملی یا شناسه ملی با شماره موبایل؛ داده‌ها به‌صورت رمزشده استعلام می‌شود.
+تطبیق کد ملی با شماره موبایل؛ استعلام رمزشده، پشتیبانی از اشخاص حقوقی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
-| `isCompany` | boolean | بله | حقوقی یا حقیقی — پیش‌فرض در SDK: `false` | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/shahkar.php';
 
-$result = apiir_shahkar('0010007700', '09120000000');
+$result = apiir_shahkar('0010007700', '09120000000', false);
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** کد ملی ۱۰ رقمی با صفرهای ابتدایی و موبایل با صفر ابتدایی ارسال شود. برای اشخاص حقوقی `isCompany` را `true` بدهید.
+<div dir="rtl">
 
----
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-### ShahkarLite — احراز هویت شاهکار Lite
+### احراز هویت شاهکار Lite — ShahkarLite
 
-نسخه‌ی Lite شاهکار؛ تطبیق کد ملی با شماره موبایل با قیمت کمتر، مناسب کسب‌وکارهای کوچک.
+نسخه Lite شاهکار؛ تطبیق کد ملی با موبایل، مناسب کسب‌وکارهای کوچک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/shahkar-lite.php';
 
 $result = apiir_shahkar_lite('0010007700', '09120000000');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** تفاوت با نسخه‌ی اصلی در قیمت و نوع ارسال داده است؛ در نسخه‌ی اصلی داده رمزشده استعلام می‌شود.
+<div dir="rtl">
 
----
+### احراز هویت شاهکار Pro — ShahkarPro
 
-### ShahkarPro — احراز هویت شاهکار Pro
+نسخه Pro شاهکار با پایداری بالاتر، مناسب سازمان‌ها و کسب‌وکارهای بزرگ.
 
-تطبیق کد ملی یا شناسه ملی با موبایل با معماری ارتباطی پایدارتر؛ مناسب سازمان‌ها و کسب‌وکارهای بزرگ.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
-| `isCompany` | boolean | بله | حقوقی یا حقیقی — پیش‌فرض در SDK: `false` | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/shahkar-pro.php';
 
-$result = apiir_shahkar_pro('0010007700', '09120000000');
+$result = apiir_shahkar_pro('0010007700', '09120000000', false);
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** داده‌ها به‌صورت رمزشده استعلام می‌شود و استعلام شناسه ملی و سیم‌کارت اشخاص حقوقی هم پشتیبانی می‌شود.
+<div dir="rtl">
 
----
+**نکته:** برای شخص حقوقی، شناسه ملی را در `nationalCode` و `true` را در `isCompany` بدهید.
 
-### PersonInfo — استعلام مشخصات هویتی
+### استعلام مشخصات هویتی — PersonInfo
 
-دریافت مشخصات هویتی و وضعیت حیات فرد از ثبت احوال با کد ملی و تاریخ تولد (نیازمند سطح مجوز trust level).
+استعلام مشخصات هویتی و زنده بودن فرد با کد ملی و تاریخ تولد.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `birthDate` | string | بله | تاریخ تولد به فرمت 1370/1/1 | `1371/1/1` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/person-info.php';
 
 $result = apiir_person_info('0010007700', '1371/1/1');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['nationalCode']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['firstName']) . ' | ' . esc_html($result['data']['lastName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "nationalCode": "0010007700",
-  "firstName": "علی",
-  "lastName": "محمدی",
-  "fatherName": "حسن",
+  "firstName": "محسن",
+  "lastName": "اکبری",
+  "fatherName": "علی",
   "gender": 1,
   "alive": true
 }
 ```
 
-**نکته:** تاریخ تولد شمسی با جداکننده‌ی `/` ارسال شود (مثال: `1370/1/1`). این سرویس نیازمند سطح مجوز trust level است.
+<div dir="rtl">
 
----
+**نکته:** استفاده از این سرویس به سطح مجوز trust level نیاز دارد.
 
-### PersonData — استعلام مشخصات هویتی 2
+### استعلام مشخصات هویتی 2 — PersonData
 
-دریافت مشخصات هویتی، وضعیت حیات و تصویر کارت ملی فرد از ثبت احوال (ارائه به سازمان‌ها با مجوزهای لازم).
+استعلام مشخصات هویتی و زنده بودن به‌همراه عکس کارت ملی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `birthDate` | string | بله | تاریخ تولد به فرمت 1370/1/1 | `1371/1/1` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
 
-**مهلت پیش‌فرض:** ۶۰ ثانیه — پاسخ شامل تصویر کارت ملی به‌صورت Base64 است و حجم بیشتری دارد.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/person-data.php';
 
 $result = apiir_person_data('0010007700', '1371/1/1');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['nationalCode']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['firstName']) . ' | ' . esc_html($result['data']['lastName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "nationalCode": "0010007700",
   "firstName": "علی",
-  "lastName": "محمدی",
-  "fatherName": "حسن",
+  "lastName": "رضایی",
+  "fatherName": "محمد",
   "gender": 1,
   "alive": true,
   "imageBase64": "iVBORw0KGgoAAAANSUhEUgAA..."
 }
 ```
 
-**نکته:** `gender`: آقا=1 خانم=2. فیلد `imageBase64` در صورت وجود، تصویر را به‌صورت Base64 برمی‌گرداند و می‌تواند حجیم باشد.
+<div dir="rtl">
 
----
+**نکته:** این سرویس با مجوز به سازمان‌ها و شرکت‌ها ارائه می‌شود. فیلد `imageBase64` فقط در صورت وجود تصویر مقدار دارد.
 
-### CardMatch — تطبیق کد ملی با کارت بانکی
+### تطبیق کد ملی با کارت بانکی — CardMatch
 
-بررسی تعلق کارت بانکی به کد ملی و تاریخ تولد مشتری.
+اطمینان از تعلق کارت بانکی به کد ملی مشتری.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `birthDate` | string | بله | تاریخ تولد به فرمت 1370/1/1 | `1371/1/1` |
-| `cardNumber` | string | بله | شماره کارت بانکی | `6037990000000000` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/card-match.php';
 
 $result = apiir_card_match('0010007700', '1371/1/1', '6037990000000000');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** شماره کارت ۱۶ رقمی بدون فاصله و خط تیره ارسال شود.
+<div dir="rtl">
 
----
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-### CardMobileMatch — تطبیق کارت بانکی با موبایل
+### تطبیق کارت بانکی با موبایل — CardMobileMatch
 
-بررسی تعلق کارت بانکی به شماره موبایل مشتری.
+اطمینان از تعلق کارت بانکی به شماره موبایل مشتری.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
-| `cardNumber` | string | بله | شماره کارت بانکی | `6037990000000000` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/card-mobile-match.php';
 
 $result = apiir_card_mobile_match('09120000000', '6037990000000000');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
----
+<div dir="rtl">
 
-### IbanMatch — تطبیق کد ملی با شبا
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-بررسی تعلق شماره شبا به کد ملی و تاریخ تولد مشتری.
+### تطبیق کد ملی با شبا — IbanMatch
 
-**پارامترها:**
+اطمینان از تعلق شماره شبا به کد ملی مشتری.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `birthDate` | string | بله | تاریخ تولد به فرمت 1370/1/1 | `1371/1/1` |
-| `iban` | string | بله | شماره شبا ۲۶ رقمی به فرمت IR000000000000000000000000 | `IR820540102680020817909002` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/iban-match.php';
 
 $result = apiir_iban_match('0010007700', '1371/1/1', 'IR820540102680020817909002');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** شبا با پیشوند `IR` و ۲۶ کاراکتر، بدون فاصله ارسال شود.
+<div dir="rtl">
 
----
+### تطبیق کد ملی با شبا پرو (سیاح) — IbanMatchPro
 
-### IbanMatchPro — تطبیق کد ملی با شبا پرو (سیاح)
+تطبیق شبا با کد ملی بدون تاریخ تولد (سیاح).
 
-تطبیق شماره شبا با کد ملی بدون نیاز به تاریخ تولد؛ مناسب فرآیندهای KYC، پرداخت و تسویه‌حساب.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `iban` | string | بله | شماره شبا ۲۶ رقمی به فرمت IR000000000000000000000000 | `IR820540102680020817909002` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/iban-match-pro.php';
 
 $result = apiir_iban_match_pro('0010007700', 'IR820540102680020817909002');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تطابق دارد' : 'تطابق ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** برخلاف `IbanMatch`، تاریخ تولد لازم نیست.
+<div dir="rtl">
 
----
+### وب سرویس تماس تلفنی — Call
 
-### Call — وب سرویس تماس تلفنی
+برقراری تماس تلفنی و پخش پیام صوتی برای فهرستی از شماره‌ها.
 
-برقراری تماس تلفنی و پخش فایل صوتی برای فهرستی از شماره‌های ثابت و همراه؛ بدون بلک‌لیست.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `voiceID` | string | بله | شناسه فایل صوتی | `397FB7F7-38A5-4748-A72B-352FF36B0D71` |
-| `numbers` | array | بله | لیستی از شماره موبایل‌ها یا تلفن‌های ثابت | ["09120000000", "02112345678"] |
+| `voice_id` | رشته | بله | شناسه فایل صوتی | `397FB7F7-38A5-4748-A72B-352FF36B0D71` |
+| `numbers` | آرایه | بله | فهرست شماره‌های موبایل یا تلفن ثابت | <code dir="ltr">["09120000000", "02112345678"]</code> |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال گروهی به فهرست شماره‌ها و پردازش زمان‌بر.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/call.php';
 
 $result = apiir_call('397FB7F7-38A5-4748-A72B-352FF36B0D71', ['09120000000', '02112345678']);
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تماس ثبت شد' : 'تماس ثبت نشد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** `numbers` یک آرایه‌ی PHP از رشته‌ها است. امکان سفارشی‌سازی لهجه، گویش و موزیک پس‌زمینه وجود دارد.
+<div dir="rtl">
 
----
+**نکته:** این سرویس تماس واقعی برقرار می‌کند.
 
-### CallOTP — وب سرویس OTP تلفنی
+### وب سرویس OTP تلفنی — CallOTP
 
-اعلام کد یک‌بارمصرف از طریق تماس تلفنی؛ به‌عنوان پشتیبان ارسال پیامکی کد.
+اعلام کد یک‌بارمصرف از طریق تماس تلفنی، پشتیبان پیامک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | string | بله | کد یکبار مصرف یا OTP | `12345` |
-| `number` | string | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `09121112222` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `12345` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/call-otp.php';
 
 $result = apiir_call_otp('12345', '09121112222');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تماس ثبت شد' : 'تماس ثبت نشد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** کد را سمت برنامه با `random_int` تولید و با `set_transient` ذخیره کنید (بخش سناریوها).
+<div dir="rtl">
 
----
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. قالب شماره: موبایل `09121112222` یا تلفن ثابت `02122228888`.
 
-### CallOTPalt — وب سرویس OTP تلفنی alt
+### وب سرویس OTP تلفنی alt — CallOTPalt
 
-اعلام کد یک‌بارمصرف از طریق تماس روی شبکه‌ی مجزا؛ گزینه‌ی پشتیبان سرویس CallOTP.
+اعلام کد یک‌بارمصرف با تماس تلفنی روی شبکه‌ی مجزا، پشتیبان CallOTP.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | string | بله | کد یکبار مصرف یا OTP | `1234` |
-| `number` | string | بله | شماره موبایل 09121112222 یا تلفن ثابت به فرمت 02122228888 | `09121112222` |
+| `code` | رشته | بله | کد یک‌بارمصرف | `1234` |
+| `number` | رشته | بله | شماره موبایل یا تلفن ثابت | `09121112222` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/call-otp-alt.php';
 
 $result = apiir_call_otp_alt('1234', '09121112222');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'تماس ثبت شد' : 'تماس ثبت نشد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
----
+<div dir="rtl">
 
-### SmsOTP — وب سرویس OTP پیامکی
+**نکته:** این سرویس تماس واقعی برقرار می‌کند. شبکه‌ی آن از `CallOTP` مجزا است.
 
-ارسال کد یا رمز پیامکی به همه‌ی شماره‌ها از خط ۸ رقمی، بدون نیاز به خط خدماتی یا پنل پیامکی.
+### وب سرویس OTP پیامکی — SmsOTP
 
-**پارامترها:**
+ارسال کد یا رمز یک‌بارمصرف پیامکی به تمامی شماره‌ها.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | string | بله | کد یا OTP | `123456` |
-| `mobile` | string | بله | موبایل به فرمت 09121112222 | `09120000000` |
-| `template` | integer | خیر | کد=0 کد ورود=1 کد تایید=2 رمز=3 رمز ورود=4 — پیش‌فرض در SDK: `1` | `1` |
+| `code` | رشته | بله | کد یا رمز | `123456` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `template` | عدد صحیح | خیر | قالب پیامک؛ مقدارها در نکته آمده است | `1` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/sms-otp.php';
 
 $result = apiir_sms_otp('123456', '09120000000');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'ارسال شد' : 'ارسال نشد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** برای افزودن نام به انتهای پیامک به پشتیبانی پیام دهید. کد را سمت برنامه تولید و با انقضا ذخیره کنید (بخش سناریوها).
+<div dir="rtl">
 
----
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. مقدارهای `template`: کد = ۰، کد ورود = ۱، کد تایید = ۲، رمز = ۳ و رمز ورود = ۴. برای افزودن خودکار نام کسب‌وکار به پایان پیامک، احراز سطح ۱ را با اینماد انجام دهید یا تیکت پشتیبانی ثبت کنید.
 
-### SendSms — ارسال پیامک خدماتی
+### ارسال پیامک خدماتی — SendSms
 
-ارسال پیامک خدماتی به فهرستی از شماره‌ها با خط اختصاصی.
+ارسال انواع پیامک با خط اختصاصی و خدماتی به فهرستی از شماره‌ها.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `message` | string | بله | متن پیامک | `کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد` |
-| `mobiles` | array | بله | موبایل‌ها به صورت لیست | ["09120001111", "09120002222"] |
+| `message` | رشته | بله | متن پیامک | `بسته شما ارسال شد` |
+| `mobiles` | آرایه | بله | فهرست شماره‌های موبایل | <code dir="ltr">["09120001111", "09120002222"]</code> |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال گروهی به فهرست شماره‌ها و پردازش زمان‌بر.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/send-sms.php';
 
-$result = apiir_send_sms('کاربر گرامی بسته شما با شماره 1828772 به پست ارسال شد', ['09120001111', '09120002222']);
+$result = apiir_send_sms('بسته شما ارسال شد', ['09120001111', '09120002222']);
 
-if ($result['success']) {
-    $value = (int) $result['data'];
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 1
 ```
 
-**نکته:** `mobiles` یک آرایه‌ی PHP از رشته‌ها است. خروجی `data` یک عدد صحیح است.
+<div dir="rtl">
 
----
+**نکته:** این سرویس پیامک واقعی ارسال می‌کند. متن فارسی بدون تغییر ارسال می‌شود.
 
-### VideoVerifySpeechText — دریافت متن تصادفی ورودی احراز ویدئویی
+### احراز ویدئویی بایومتریک — VideoVerify
 
-تولید یک متن تصادفی که کاربر هنگام ضبط ویدئوی احراز هویت می‌خواند.
+احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار.
 
-**پارامترها:** این سرویس ورودی ندارد؛ بدنه‌ی `{}` ارسال می‌شود.
-
-**نمونه کد:**
-
-```php
-require_once plugin_dir_path(__FILE__) . 'apiir/services/video-verify-speech-text.php';
-
-$result = apiir_video_verify_speech_text();
-
-if ($result['success']) {
-    $text = (string) $result['data'];
-}
-```
-
-**نمونه خروجی `data`:**
-
-```json
-"بهار فصل شگوفه هاست"
-```
-
-**نکته:** متن دریافتی را در پارامتر `speechText` سرویس `VideoVerify` ارسال کنید.
-
----
-
-### VideoVerify — احراز ویدئویی بایومتریک
-
-احراز هویت بایومتریک +Live: تطبیق ویدئوی سلفی با اطلاعات هویتی و تصویر کارت ملی، زنده‌سنجی و تطبیق متن خوانده‌شده.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `birthDate` | string | بله | تاریخ تولد به فرمت 1370/1/1 | `1371/1/1` |
-| `serialNumber` | string | بله | سریال پشت کارت ملی یا رهگیری رسید کارت ملی (حداقل ۵ کاراکتر) | `i1R8389398` |
-| `videoBase64` | string | بله | ویدئوی سلفی کاربر به صورت Base64 و حداکثر ۵ مگابایت | `iVBORw0KGgoAAAANSUhEUgAA...` |
-| `speechText` | string | بله | متن تصادفی که فرد هنگام ضبط می‌خواند (حداقل ۱۰ کاراکتر)؛ از سرویس VideoVerifySpeechText دریافت کنید | `بهار فصل شگوفه هاست` |
-| `matchingThreshold` | integer | خیر | حد آستانه تطبیق چهره — پیش‌فرض در SDK: `80` | `80` |
-| `livenessThreshold` | integer | خیر | حد آستانه زنده سنجی — پیش‌فرض در SDK: `80` | `80` |
-| `speechThreshold` | integer | خیر | حد آستانه تطبیق گفتار — پیش‌فرض در SDK: `50` | `50` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/1/1 | `1371/1/1` |
+| `serial_number` | رشته | بله | سریال پشت کارت ملی یا کد رهگیری رسید آن؛ دست‌کم ۵ نویسه | `i1R8389398` |
+| `video_base64` | رشته | بله | ویدئوی سلفی با قالب Base64، حداکثر ۵ مگابایت | `Base64` |
+| `speech_text` | رشته | بله | متنی که کاربر هنگام ضبط ویدئو می‌خواند؛ دست‌کم ۱۰ نویسه | `بهار فصل شگوفه هاست` |
+| `matching_threshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق چهره | `80` |
+| `liveness_threshold` | عدد صحیح | خیر | حد آستانه‌ی زنده‌سنجی | `80` |
+| `speech_threshold` | عدد صحیح | خیر | حد آستانه‌ی تطبیق گفتار | `50` |
 
-**مهلت پیش‌فرض:** ۱۲۰ ثانیه — ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش زمان‌بر.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/video-verify.php';
 
-$result = apiir_video_verify('0010007700', '1371/1/1', 'i1R8389398', base64_encode(file_get_contents('/path/to/selfie.mp4')), 'بهار فصل شگوفه هاست');
+$video  = base64_encode(file_get_contents(plugin_dir_path(__FILE__) . 'selfie.mp4'));
+$result = apiir_video_verify('0010007700', '1371/1/1', 'i1R8389398', $video, 'بهار فصل شگوفه هاست');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['matchingScore']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['isPassed']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "matchingScore": 92,
+  "matchingScore": 95,
   "isMatch": true,
-  "livenessScore": 95,
+  "livenessScore": 85,
   "isLiveness": true,
-  "speechScore": 70,
+  "speechScore": 55,
   "isSpeechMatched": true,
   "isPassed": true
 }
 ```
 
-**نکته:** حجم ویدئو حداکثر ۵ مگابایت. ویدئو را با `base64_encode(file_get_contents($path))` تبدیل کنید. نتیجه‌ی نهایی در `isPassed` است.
+<div dir="rtl">
 
----
+**نکته:** سه حد آستانه اختیاری‌اند و بدون مقدار ارسال نمی‌شوند.
 
-### Enamad — استعلام دارنده اینماد
+### استعلام دارنده اینماد — Enamad
 
-استعلام وضعیت نماد اعتماد الکترونیکی (اینماد) یک وب‌سایت.
+استعلام وضعیت نماد اعتماد الکترونیکی یک وب‌سایت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `domain` | string | بله | نام دامنه | `mci.ir` |
+| `domain` | رشته | بله | نام دامنه | `mci.ir` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/enamad.php';
 
 $result = apiir_enamad('mci.ir');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['domain']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['title']) . ' | ' . esc_html($result['data']['expDate']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "domain": "mci.ir",
-  "title": "همراه اول",
-  "province": "تهران",
-  "city": "تهران",
-  "star": 2,
-  "addDate": "1400/01/01",
-  "expDate": "1404/01/01"
+  "domain": "...",
+  "title": "...",
+  "province": "...",
+  "city": "...",
+  "star": 0,
+  "addDate": "...",
+  "expDate": "..."
 }
 ```
 
-**نکته:** دامنه بدون `http://` و بدون `www` ارسال شود (مثال: `mci.ir`).
+<div dir="rtl">
 
----
+**نکته:** نام دامنه را بدون <code dir="ltr">http://</code> و `www` بنویسید.
 
-### IsHoliday — استعلام تعطیلی امروز
+### استعلام معافیت تحصیلی — EducationalExemption
 
-تعیین تعطیل بودن امروز؛ برای اجرا یا توقف برخی سرویس‌ها در روزهای تعطیل.
+استعلام وضعیت معافیت تحصیلی و تاریخ شروع و پایان آن.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `weekend` | boolean | خیر | تعطیلات آخر هفته هم لحاظ شود؟ — پیش‌فرض در SDK: `true` | `true` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/educational-exemption.php';
+
+$result = apiir_educational_exemption('0010007700');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']['requestStatusDescription']) . ' | ' . esc_html($result['data']['exemptionEndDate']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "requestStatusCode": "1",
+  "requestStatusDescription": "دارای معافیت تحصیلی",
+  "educationStartDate": "1400/07/01",
+  "exemptionEndDate": "1404/06/31",
+  "graduationEndDate": "1404/04/31"
+}
+```
+
+<div dir="rtl">
+
+### استعلام تعطیلی امروز — IsHoliday
+
+تعیین تعطیل بودن امروز برای اجرا یا توقف سرویس‌ها.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `weekend` | بولی | خیر | تعطیلات آخر هفته هم در نظر گرفته شود | `true` |
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/is-holiday.php';
 
 $result = apiir_is_holiday();
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'امروز تعطیل است' : 'امروز تعطیل نیست';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** با `weekend = false` فقط تعطیلات رسمی بررسی می‌شود.
+<div dir="rtl">
 
----
+### سرویس رمز OTP دریافت مشخصات و مدل خودرو — VehicleInfoOtp
 
-### Wallpaper — وب سرویس بگراند پویا برنامه
+ارسال کد یک‌بارمصرف به مالک خودرو، پیش‌نیاز `VehicleInfo`.
 
-دریافت تصویر پس‌زمینه‌ی جدید روزانه از سراسر جهان برای جذاب‌تر کردن محیط نرم‌افزار یا سایت.
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی مالک خودرو | `0012345678` |
+| `card_number` | رشته | بله | شماره بارکد پشت کارت خودرو | `123456789` |
+| `document_number` | رشته | بله | شماره سند خودرو | `متن خالی` |
 
-**پارامترها:** این سرویس ورودی ندارد؛ بدنه‌ی `{}` ارسال می‌شود.
+</div>
 
-**نمونه کد:**
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-info-otp.php';
+
+$result = apiir_vehicle_info_otp('0012345678', '123456789', '');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo 'کد برای مالک خودرو ارسال شد';
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{}
+```
+
+<div dir="rtl">
+
+**نکته:** کد یک‌بارمصرف واقعی برای مالک خودرو ارسال می‌شود. یکی از دو مقدار شماره کارت یا شماره سند کافی است؛ برای دیگری متن خالی بفرستید. سپس کد را در `VehicleInfo` به کار ببرید.
+
+### احراز مالکیت و مشخصات و مدل خودرو — VehicleInfo
+
+استعلام مدل، سیستم، کاربری و رنگ خودرو با کد یک‌بارمصرف مالک.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `otp_code` | رشته | بله | کد یک‌بارمصرفی که `VehicleInfoOtp` برای مالک فرستاده است | `12345` |
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-info.php';
+
+$result = apiir_vehicle_info('0010007700', '12345');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']['model']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "model": "1400",
+  "tip": {
+    "code": "101",
+    "description": "TU5"
+  },
+  "system": {
+    "code": "12",
+    "description": "پژو"
+  },
+  "usage": {
+    "code": "1",
+    "description": "شخصی"
+  },
+  "subUsage": {
+    "code": "1",
+    "description": "سواری"
+  },
+  "color": {
+    "code": "1",
+    "description": "سفید"
+  }
+}
+```
+
+<div dir="rtl">
+
+**نکته:** ابتدا `VehicleInfoOtp` را فراخوانی کنید تا کد برای مالک خودرو ارسال شود.
+
+### وب سرویس بگراند پویا برنامه — Wallpaper
+
+دریافت روزانه‌ی تصویر پس‌زمینه‌ی جدید برای نرم‌افزار یا سایت.
+
+این سرویس ورودی ندارد.
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/wallpaper.php';
 
 $result = apiir_wallpaper();
 
-if ($result['success']) {
-    $text = (string) $result['data'];
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
-"https://.../wallpaper.jpg"
+"..."
 ```
 
----
+<div dir="rtl">
 
-### IPLocation — وب سرویس تشخیص موقعیت IP
+### وب سرویس تشخیص موقعیت IP — IPLocation
 
-دریافت موقعیت جغرافیایی و مشخصات شبکه‌ی یک آدرس IP نسخه‌ی ۴.
+دریافت موقعیت جغرافیایی یک IP.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | string | بله | آی پی ورژن 4 | `5.212.154.19` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `5.212.154.19` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/ip-location.php';
 
 $result = apiir_ip_location('5.212.154.19');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['query']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['country']) . ' | ' . esc_html($result['data']['city']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -959,357 +1143,397 @@ if ($result['success']) {
   "status": "success",
   "country": "Iran",
   "countryCode": "IR",
-  "region": "23",
-  "regionName": "Tehran",
+  "region": "30",
+  "regionName": "Tehran Province",
   "city": "Tehran",
-  "zip": "",
-  "lat": 35.6892,
-  "lon": 51.389,
+  "zip": "13243676865",
+  "lat": 35.1327,
+  "lon": 50.2916,
   "timezone": "Asia/Tehran",
-  "isp": "...",
-  "org": "...",
-  "as": "..."
+  "isp": "Mobile Communication Company of Iran",
+  "org": "Mobile Communication Company",
+  "as": "AS197207 Mobile Communication Company of Iran PLC"
 }
 ```
 
-**نکته:** فقط IPv4 پشتیبانی می‌شود.
+<div dir="rtl">
 
----
+### اعتبار سنجی ایمیل — CheckEmail
 
-### CheckEmail — اعتبار سنجی ایمیل
+استعلام صحت آدرس و فعال بودن یک ایمیل.
 
-بررسی صحت آدرس و فعال بودن یک ایمیل.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `email` | string | بله | ایمیل | `info@api.ir` |
+| `email` | رشته | بله | نشانی ایمیل | `info@api.ir` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/check-email.php';
 
 $result = apiir_check_email('info@api.ir');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'ایمیل معتبر است' : 'ایمیل معتبر نیست';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** قبل از ارسال، ایمیل را با `sanitize_email` و `is_email` وردپرس بررسی کنید تا اعتبار حساب بابت ورودی نامعتبر مصرف نشود.
+<div dir="rtl">
 
----
+### وب سرویس تشخیص IP ایرانی — IPIsIran
 
-### IPIsIran — وب سرویس تشخیص IP ایرانی
+تشخیص ایرانی بودن IP کاربر.
 
-تشخیص ایرانی بودن آدرس IP کاربر.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `ip` | string | بله | آی پی ورژن 4 | `192.168.1.1` |
+| `ip` | رشته | بله | نشانی IP نسخه‌ی ۴ | `192.168.1.1` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/ip-is-iran.php';
 
 $result = apiir_ip_is_iran('192.168.1.1');
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'آی‌پی ایرانی است' : 'آی‌پی ایرانی نیست';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
-**نکته:** فقط IPv4 پشتیبانی می‌شود.
+<div dir="rtl">
 
----
+### وب سرویس دریافت IP برنامه (کلاینت) — MyIP
 
-### MyIP — وب سرویس دریافت IP برنامه (کلاینت)
+دریافت IP برنامه برای بررسی اتصال و تنظیم محدودیت IP کلیدها.
 
-دریافت IP خروجی برنامه‌ی شما؛ برای بررسی اتصال و تنظیم محدودیت IP روی کلیدها.
+این سرویس ورودی ندارد.
 
-**پارامترها:** این سرویس ورودی ندارد؛ بدنه‌ی `{}` ارسال می‌شود.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/my-ip.php';
 
 $result = apiir_my_ip();
 
-if ($result['success']) {
-    $text = (string) $result['data'];
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 "5.212.154.19"
 ```
 
-**نکته:** IP برگشتی همان IP ای است که باید در «مدیریت IP» کلید در پنل `https://p.api.ir` مجاز شود.
+<div dir="rtl">
 
----
+**نکته:** از این مقدار برای تنظیم «محدودیت IP» کلید در پنل استفاده کنید.
 
-### BankAccountInfo — استعلام شبا با شماره حساب
+### استعلام شبا با شماره حساب — BankAccountInfo
 
-استعلام شماره حساب بانکی و دریافت شماره شبای متعلق به آن.
+استعلام شماره شبای متعلق به یک شماره حساب بانکی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `accountNumber` | string | بله | شماره حساب بانکی | `3022.100.18878774.1` |
-| `bankCode` | string | خیر | کد بانک: مرکزی=010 صنعت‌ومعدن=011 ملت=012 رفاه=013 مسکن=014 سپه=015 کشاورزی=016 ملی=017 تجارت=018 صادرات=019 توسعه‌صادرات=020 پست‌بانک=021 توسعه‌تعاون=022 کارآفرین=053 پارسیان=054 اقتصادنوین=055 سامان=056 پاسارگاد=057 سرمایه=058 سینا=059 مهرایران=060 شهر=061 آینده=062 گردشگری=064 دی=066 ایران‌زمین=069 رسالت=070 ملل=075 خاورمیانه=080 | `012` |
+| `account_number` | رشته | بله | شماره حساب بانکی | `3022.100.18878774.1` |
+| `bank_code` | رشته | خیر | کد سه‌رقمی بانک؛ فهرست کدها در نکته آمده است | `012` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/bank-account-info.php';
 
 $result = apiir_bank_account_info('3022.100.18878774.1');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['iban']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['iban']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "iban": "IR820540102680020817909002",
   "active": true,
-  "owners": ["علی محمدی"]
+  "owners": [
+    "..."
+  ]
 }
 ```
 
-**نکته:** `bankCode` اختیاری است و فقط در صورت مقداردهی ارسال می‌شود.
+<div dir="rtl">
 
----
+**نکته:** کد بانک‌ها: مرکزی 010، صنعت و معدن 011، ملت 012، رفاه 013، مسکن 014، سپه 015، کشاورزی 016، ملی 017، تجارت 018، صادرات 019، توسعه صادرات 020، پست بانک 021، توسعه تعاون 022، کارآفرین 053، پارسیان 054، اقتصاد نوین 055، سامان 056، پاسارگاد 057، سرمایه 058، سینا 059، مهر ایران 060، شهر 061، آینده 062، گردشگری 064، دی 066، ایران زمین 069، رسالت 070، ملل 075 و خاورمیانه 080.
 
-### BankCardInfo — استعلام مشخصات کارت بانکی
+### استعلام مشخصات کارت بانکی — BankCardInfo
 
-دریافت نام دارنده کارت، شماره شبا و شماره حساب از روی شماره کارت.
+استعلام نام دارنده، شماره شبا و شماره حساب از شماره کارت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | string | بله | شماره کارت | `6037990000000000` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/bank-card-info.php';
 
 $result = apiir_bank_card_info('6037990000000000');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['name']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['name']) . ' | ' . esc_html($result['data']['iban']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "علی محمدی",
+  "name": "امیر تبریزی",
   "iban": "IR820540102680020817909002",
-  "accountNumber": "0100000000000"
+  "accountNumber": "122.344.1234567890.1"
 }
 ```
 
-**نکته:** شماره کارت ۱۶ رقمی بدون فاصله ارسال شود.
+<div dir="rtl">
 
----
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-### CardInfo — استعلام نام مالک کارت بانکی
+### استعلام نام مالک کارت بانکی — CardInfo
 
-دریافت نام صاحب یک کارت بانکی.
+استعلام نام صاحب یک کارت بانکی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | string | بله | شماره کارت بانکی | `6037990000000000` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/card-info.php';
 
 $result = apiir_card_info('6037990000000000');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['name']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['name']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "علی محمدی"
+  "name": "بانک ملت"
 }
 ```
 
----
+<div dir="rtl">
 
-### CardToIban — سرویس تبدیل کارت به شبا
+**نکته:** شماره کارت را بدون فاصله بفرستید.
+
+### سرویس تبدیل کارت به شبا — CardToIban
 
 دریافت مشخصات شبای یک کارت بانکی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `cardNumber` | string | بله | شماره کارت بانکی | `6037990000000000` |
+| `card_number` | رشته | بله | شماره کارت بانکی ۱۶ رقمی | `6037990000000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/card-to-iban.php';
 
 $result = apiir_card_to_iban('6037990000000000');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['name']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['iban']) . ' | ' . esc_html($result['data']['bankName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "علی محمدی",
+  "name": "علی رضایی",
   "iban": "IR820540102680020817909002",
   "bankName": "بانک ملت"
 }
 ```
 
----
+<div dir="rtl">
 
-### IbanInfo — استعلام نام دارنده شبا
+**نکته:** شماره کارت را بدون فاصله بفرستید.
 
-دریافت نام دارنده، نام بانک و وضعیت فعال بودن یک شماره شبا.
+### استعلام نام دارنده شبا — IbanInfo
 
-**پارامترها:**
+استعلام نام شخص، نام بانک و فعال بودن شبا.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `iban` | string | بله | شماره شبا ۲۶ رقمی به فرمت IR000000000000000000000000 | `IR820540102680020817909002` |
+| `iban` | رشته | بله | شماره شبا ۲۶ نویسه‌ای با پیشوند IR | `IR820540102680020817909002` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/iban-info.php';
 
 $result = apiir_iban_info('IR820540102680020817909002');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['name']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['name']) . ' | ' . esc_html($result['data']['bankName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "علی محمدی",
+  "name": "علی رضایی",
   "bankName": "بانک ملت",
   "active": true
 }
 ```
 
-**نکته:** شبا با پیشوند `IR` و ۲۶ کاراکتر، بدون فاصله ارسال شود.
+<div dir="rtl">
 
----
+### استعلام شخص حقوقی — CompanyInfo
 
-### CompanyInfo — استعلام شخص حقوقی
+استعلام اطلاعات ثبتی شخص حقوقی با شناسه ملی.
 
-دریافت اطلاعات ثبتی شخص حقوقی (شرکت، موسسه یا سازمان) با شناسه ملی.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | string | بله | شناسه ملی شرکت | `14007650912` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/company-info.php';
 
 $result = apiir_company_info('14007650912');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['companyType']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['name']) . ' | ' . esc_html($result['data']['registerDate']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "companyType": "سهامی خاص",
+  "companyType": "شرکت سهامی خاص",
   "name": "شرکت نمونه",
-  "nationalID": 14007650912,
-  "registerNumber": 123456,
-  "registerDate": "1398/01/01",
+  "nationalID": 14000567890,
+  "registerNumber": 12345,
+  "registerDate": "1400/01/01",
   "active": true,
-  "address": "تهران، ...",
+  "address": "تهران، خیابان انقلاب، پلاک 12",
   "postalCode": "1234567890",
   "province": "تهران",
   "city": "تهران",
-  "endDate": null
+  "endDate": "..."
 }
 ```
 
-**نکته:** شناسه ملی شرکت ۱۱ رقمی است.
+<div dir="rtl">
 
----
+### استعلام اعضای هیئت مدیره — CompanyMembers
 
-### CompanyMembers — استعلام اعضای هیئت مدیره
+فهرست اعضای هیئت مدیره و سهامداران شرکت با سمت‌ها.
 
-دریافت فهرست اعضای هیئت مدیره و سهامداران یک شرکت همراه با سمت‌ها.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | string | بله | شناسه ملی شرکت | `14007650912` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/company-members.php';
 
 $result = apiir_company_members('14007650912');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['boardMembers']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['boardMembers'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['roleName']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1317,7 +1541,7 @@ if ($result['success']) {
     {
       "nationalID": "0010007700",
       "firstName": "علی",
-      "lastName": "محمدی",
+      "lastName": "رضایی",
       "roleCode": 1,
       "roleName": "مدیرعامل"
     }
@@ -1326,609 +1550,702 @@ if ($result['success']) {
     {
       "nationalID": "0010007700",
       "firstName": "علی",
-      "lastName": "محمدی",
-      "percentage": 50
+      "lastName": "رضایی",
+      "percentage": 0.1
     }
   ]
 }
 ```
 
-**نکته:** برای اعضای حقوقی، `firstName` نام شرکت و `lastName` خالی است.
+<div dir="rtl">
 
----
+### استعلام اگهی های روزنامه رسمی — CompanyNewspapers
 
-### CompanyNewspapers — استعلام اگهی های روزنامه رسمی
+استعلام آگهی‌های منتشرشده‌ی شرکت در روزنامه‌های رسمی.
 
-دریافت آگهی‌های منتشرشده‌ی یک شرکت در روزنامه‌های رسمی و محلی.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | string | بله | شناسه ملی شرکت | `14007650912` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/company-newspapers.php';
 
 $result = apiir_company_newspapers('14007650912');
 
-if ($result['success']) {
-    $items = $result['data']; // آرایه‌ای از آبجکت‌ها — مثال: $items[0]['newsID']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['title']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
   {
-    "newsID": 123456,
-    "title": "آگهی تغییرات",
+    "newsID": 127530479,
+    "title": "14007650912",
     "nationalID": "14007650912",
-    "description": "متن آگهی ...",
-    "capital": 0,
-    "publicationDate": "1400/01/01",
+    "description": "به استناد صورتجلسه هییت مدیره مورخ 1400/9/9 تصمیمات ذیل اتخاذ شد...",
+    "capital": 500000000,
+    "publicationDate": "1404/01/01",
     "number": "12345",
     "city": "تهران",
-    "page": 10,
-    "letterDate": "1400/01/01",
-    "letterNumber": "123"
+    "page": 24,
+    "letterDate": "1404/01/02",
+    "letterNumber": "140330919101129712"
   }
 ]
 ```
 
-**نکته:** `data` یک آرایه (لیست) از آگهی‌ها است؛ ممکن است خالی باشد.
+<div dir="rtl">
 
----
+**نکته:** فهرست ممکن است خالی باشد.
 
-### CompanySignatories — استعلام صاحبین حق امضا شرکت‌ها
+### استعلام صاحبین حق امضا شرکت‌ها — CompanySignatories
 
-دریافت فهرست افرادی که طبق روزنامه رسمی در یک شرکت یا سازمان حق امضا دارند.
+فهرست صاحبان حق امضای شرکت طبق روزنامه رسمی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalID` | string | بله | شناسه ملی شرکت | `14000567890` |
+| `national_id` | رشته | بله | شناسه ملی شرکت | `14000567890` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/company-signatories.php';
 
 $result = apiir_company_signatories('14000567890');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['allowedTopics']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['title']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "allowedTopics": "کلیه اسناد و اوراق بهادار ...",
+  "allowedTopics": "کلیه اوراق اسناد بهادار تعهد آور شرکت ...",
   "signholders": {
     "obligatorySignature": [
-      { "name": "علی محمدی", "title": "مدیرعامل", "obligatoryStatus": true, "personID": "0010007700" }
+      {
+        "name": "علی رضایی",
+        "title": "مدیرعامل",
+        "obligatoryStatus": true,
+        "personID": "0010007700"
+      }
     ],
     "normalSignature": [
-      { "name": "رضا احمدی", "title": "عضو هیئت مدیره", "normalStatus": true, "personID": "0010007701" }
+      {
+        "name": "مریم حسینی",
+        "title": "مدیر مالی",
+        "normalStatus": true,
+        "personID": "0010007701"
+      }
     ],
     "obligatoryAndNormalSignature": [
-      { "name": "علی محمدی", "title": "مدیرعامل", "personID": "0010007700" }
+      {
+        "name": "حسن کاظمی",
+        "title": "عضو هیئت مدیره",
+        "personID": "0010007702"
+      }
     ]
   },
-  "signatureFullText": "متن کامل آگهی ...",
-  "newspaperDate": "2024-01-01T00:00:00",
-  "newsletterDate": "2024-01-01T00:00:00",
-  "title": "شرکت نمونه",
+  "signatureFullText": "کلیه اوراق اسناد بهادار تعهد آور شرکت از قبیل چک سفته بروات قراردادها عقود اسلامی همچنین کلیه نامه‌های عادی اداری با امضا ...",
+  "newspaperDate": "2025-01-01T00:00:00",
+  "newsletterDate": "2025-01-02T00:00:00",
+  "title": "دیجی یکالا",
   "boardMembers": [
     {
-      "startDate": "2024-01-01T00:00:00",
-      "endDate": null,
-      "byNewsID": 123456,
-      "person": { "title": "علی محمدی", "nationalCode": "0010007700" },
-      "position": { "title": "مدیرعامل", "firstRole": "...", "secondRole": "..." }
+      "startDate": "2025-01-01T00:00:00",
+      "endDate": "2025-12-31T00:00:00",
+      "byNewsID": 3001,
+      "person": {
+        "title": "علی رضایی",
+        "nationalCode": "0055454333"
+      },
+      "position": {
+        "title": "مدیر عامل و عضو هییت مدیره",
+        "firstRole": "عضو هیئت مدیره",
+        "secondRole": "مدیرعامل"
+      }
     }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### TaxRecords — استعلام پرونده ها مالیاتی
+### استعلام پرونده ها مالیاتی — TaxRecords
 
-استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی یا حقوقی.
+استعلام پرونده‌های مالیاتی و وضعیت ثبت‌نام اشخاص حقیقی و حقوقی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `inquiryCode` | string | بله | شماره ملی حقیقی / شناسه ملی حقوقی / شماره فراگیر / شماره رهگیری / شماره اقتصادی | `14007650912` |
+| `inquiry_code` | رشته | بله | شماره ملی، شناسه ملی، شماره فراگیر، شماره رهگیری یا شماره اقتصادی | `14007650912` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/tax-records.php';
 
 $result = apiir_tax_records('14007650912');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['records']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['records'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['name']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "records": [
     {
-      "name": "پرونده نمونه",
-      "economicCode": "411111111111",
-      "registrationStatus": "ثبت‌نام شده",
-      "registrationStep": "گام ۴"
+      "name": "شرکت سهامی پتروپارس",
+      "economicCode": "14000567890",
+      "registrationStatus": "فعال",
+      "registrationStep": "گام 4"
     }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### GeoToAddress — تبدیل لوکیشن به آدرس
+### تبدیل لوکیشن به آدرس — GeoToAddress
 
-دریافت استان، شهر و آدرس از مختصات Latitude و Longitude.
+تبدیل مختصات جغرافیایی به استان، شهر و آدرس.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `latitude` | number | بله | مختصات Latitude | `35.6892` |
-| `longitude` | number | بله | مختصات Longitude | `51.389` |
+| `latitude` | عدد اعشاری | بله | مختصات Latitude | `35.6892` |
+| `longitude` | عدد اعشاری | بله | مختصات Longitude | `51.389` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/geo-to-address.php';
 
 $result = apiir_geo_to_address(35.6892, 51.389);
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['province']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['city']) . ' | ' . esc_html($result['data']['address']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "province": "تهران",
   "city": "تهران",
-  "address": "تهران، خیابان ..."
+  "address": "تهران، خیابان انقلاب، پلاک 12"
 }
 ```
 
-**نکته:** مختصات به‌صورت عدد اعشاری (float) ارسال می‌شود.
+<div dir="rtl">
 
----
+### سرویس استعلام کدپستی — PostalCodeInfo
 
-### PostalCodeInfo — سرویس استعلام کدپستی
+استعلام آدرس دقیق یک کد پستی از پست.
 
-دریافت آدرس دقیق یک کد پستی از شرکت پست.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | string | بله | کد پستی | `1234567890` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/postal-code-info.php';
 
 $result = apiir_postal_code_info('1234567890');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['province']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['address']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "province": "تهران",
   "city": "تهران",
-  "town": "مرکزی",
-  "district": "۶",
-  "street": "خیابان اصلی",
-  "street2": "کوچه فرعی",
-  "number": "۱۰",
-  "floor": "۲",
+  "town": "مرکز",
+  "district": "1",
+  "street": "انقلاب",
+  "street2": "12",
+  "number": "10",
+  "floor": "1",
   "sideFloor": "شرقی",
   "buildingName": "ساختمان نمونه",
-  "description": "",
-  "address": "تهران، خیابان اصلی، کوچه فرعی، پلاک ۱۰"
+  "description": "بدون توضیح",
+  "address": "تهران تهران خیابان استاد مطهری ..."
 }
 ```
 
-**نکته:** کد پستی ۱۰ رقمی بدون خط تیره ارسال شود.
+<div dir="rtl">
 
----
+### سرویس استعلام کدپستی نسخه Pro — PostalCodePro
 
-### PostalCodePro — سرویس استعلام کدپستی نسخه Pro
+استعلام آدرس دقیق کد پستی به‌همراه موقعیت جغرافیایی.
 
-دریافت آدرس دقیق یک کد پستی از پست به‌همراه مختصات و لینک نقشه.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | string | بله | کد پستی | `1234567890` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/postal-code-pro.php';
 
 $result = apiir_postal_code_pro('1234567890');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['province']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['address']) . ' | ' . esc_html($result['data']['mapUrl']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "province": "تهران",
   "city": "تهران",
-  "town": "مرکزی",
-  "district": "۶",
-  "street": "خیابان اصلی",
-  "street2": "کوچه فرعی",
-  "number": "۱۰",
-  "floor": "۲",
+  "town": "مرکز",
+  "district": "1",
+  "street": "انقلاب",
+  "street2": "12",
+  "number": "10",
+  "floor": "1",
   "sideFloor": "شرقی",
   "buildingName": "ساختمان نمونه",
-  "description": "",
-  "address": "تهران، خیابان اصلی، کوچه فرعی، پلاک ۱۰",
-  "mapUrl": "https://...",
+  "description": "بدون توضیح",
+  "address": "تهران تهران خیابان استاد مطهری ...",
+  "mapUrl": "https://maps.google.com/?q==34.6892,55.3890",
   "lat": 35.6892,
   "long": 51.389
 }
 ```
 
-**نکته:** کد پستی ۱۰ رقمی بدون خط تیره ارسال شود.
+<div dir="rtl">
 
----
+### سرویس رهیگیری بسته پستی — PostalTracking
 
-### PostalTracking — سرویس رهیگیری بسته پستی
+پیگیری وضعیت و رویدادهای مرسوله‌ی پستی با کد رهگیری.
 
-دریافت وضعیت و همه‌ی رویدادهای یک مرسوله‌ی پستی از تولید بارکد تا تحویل با کد رهگیری.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `trackingCode` | string | بله | کد رهیگیری مرسوله | `1234567890` |
+| `tracking_code` | رشته | بله | کد رهگیری مرسوله | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/postal-tracking.php';
 
 $result = apiir_postal_tracking('1234567890');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['postType']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['details'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['event']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "postType": "پیشتاز",
-  "sourcePostOffice": "تهران",
+  "postType": "سفارشی",
+  "sourcePostOffice": "دفتر پست مرکزی تهران",
   "source": "تهران",
-  "destination": "اصفهان",
-  "senderName": "علی محمدی",
-  "receiverName": "رضا احمدی",
+  "destination": "مشهد",
+  "senderName": "علی رضایی",
+  "receiverName": "سارا احمدی",
   "sourcePostalCode": "1234567890",
   "destinationPostalCode": "0987654321",
-  "weight": "500",
-  "totalAmount": "250000",
+  "weight": "500 گرم",
+  "totalAmount": "150000 ریال",
   "details": [
-    { "date": "1403/01/01", "event": "تحویل به گیرنده", "id": "1", "postalNode": "اصفهان", "time": "10:30" }
+    {
+      "date": "1403/01/15",
+      "event": "تحویل در مرکز پستی",
+      "id": "123456",
+      "postalNode": "تهران، مرکز پستی شمال",
+      "time": "14:30"
+    }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### PostalCodeLocation — سرویس دریافت لوکیشن با کدپستی
+**نکته:** فیلد `details` فهرست رویدادهای مسیر مرسوله است.
 
-دریافت مختصات جغرافیایی و لینک نقشه‌ی یک کد پستی؛ مناسب تحویل مرسوله و راهنمایی پیک.
+### سرویس دریافت لوکیشن با کدپستی — PostalCodeLocation
 
-**پارامترها:**
+دریافت موقعیت جغرافیایی یک کد پستی.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `postalCode` | string | بله | کد پستی | `1234567890` |
+| `postal_code` | رشته | بله | کد پستی ۱۰ رقمی | `1234567890` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/postal-code-location.php';
 
 $result = apiir_postal_code_location('1234567890');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['mapUrl']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['mapUrl']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "mapUrl": "https://...",
+  "mapUrl": "https://maps.google.com/?q=34.6892,55.3890",
   "lat": 35.6892,
   "long": 51.389
 }
 ```
 
----
+<div dir="rtl">
 
-### ChatGPT — وب سرویس Chat GPT
+### وب سرویس Chat GPT — ChatGPT
 
-ارسال دستور و متن به GPT نسخه‌ی ۴ و دریافت پاسخ متنی.
+دسترسی به GPT نسخه ۴ برای پردازش متن.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `command` | string | بله | دستور پردازش (نمونه: GenerateSummary) | `GenerateSummary` |
-| `data` | string | بله | متن ورودی برای پردازش | `متن نمونه برای پردازش` |
-| `temperature` | number | خیر | میزان خلاقیت پاسخ (پیش‌فرض 1) — پیش‌فرض در SDK: `1.0` | `1` |
+| `command` | رشته | بله | نام دستور | `GenerateSummary` |
+| `data` | رشته | بله | متن ورودی | `متن نمونه برای پردازش` |
+| `temperature` | عدد اعشاری | خیر | مقدار temperature مدل، عدد اعشاری | `1` |
 
-**مهلت پیش‌فرض:** ۶۰ ثانیه — پردازش هوش مصنوعی زمان‌بر است.
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/chat-gpt.php';
 
 $result = apiir_chat_gpt('GenerateSummary', 'متن نمونه برای پردازش');
 
-if ($result['success']) {
-    $text = (string) $result['data'];
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
 
-```json
-"خلاصه‌ی متن ..."
-```
+نمونه‌ی `data`:
 
----
-
-### TextToSpeech — تبدیل متن به صوت با هوش مصنوعی بومی
-
-تبدیل متن‌های کوتاه به صوت با هوش مصنوعی بومی که در اینترنت ملی نیز کار می‌کند.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
-|---|---|---|---|---|
-| `text` | string | بله | متن پیام | `برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید.` |
-| `male` | boolean | بله | صدای گوینده آقا باشد یا خیر؟ — پیش‌فرض در SDK: `true` | `true` |
-| `ttsEngine` | integer | بله | موتور هوشمند=1 موتور با هوش مصنوعی بومی=2 هوش مصنوعی خارجی=3 — پیش‌فرض در SDK: `1` | `1` |
-
-**مهلت پیش‌فرض:** ۶۰ ثانیه — تولید صوت با هوش مصنوعی زمان‌بر است.
-
-**نمونه کد:**
-
-```php
-require_once plugin_dir_path(__FILE__) . 'apiir/services/text-to-speech.php';
-
-$result = apiir_text_to_speech('برای حضور در هر باشگاه یا تیم ملی شرایط را به طور کامل خواهد سنجید.');
-
-if ($result['success']) {
-    $text = (string) $result['data'];
-}
-```
-
-**نمونه خروجی `data`:**
+</div>
 
 ```json
 "..."
 ```
 
-**نکته:** این سرویس برای متن‌های کوتاه است.
+<div dir="rtl">
 
----
+**نکته:** در `command` نام دستور (مانند `GenerateSummary`) و در `data` متن ورودی را بفرستید.
 
-### Sana — استعلام سامانه ثنا
+### تبدیل متن به صوت با هوش مصنوعی بومی — TextToSpeech
 
-بررسی داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی.
+تبدیل متن کوتاه به صوت با هوش مصنوعی بومی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `isCompany` | boolean | بله | حقوقی یا حقیقی — پیش‌فرض در SDK: `false` | `false` |
+| `text` | رشته | بله | متن کوتاه برای تبدیل به صوت | `سلام، خوش آمدید` |
+| `male` | بولی | بله | صدای گوینده‌ی آقا `true` و خانم `false` | `true` |
+| `tts_engine` | عدد صحیح | بله | موتور تبدیل؛ مقدارها در نکته آمده است | `1` |
 
-**نمونه کد:**
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/text-to-speech.php';
+
+$result = apiir_text_to_speech('سلام، خوش آمدید', true, 1);
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+"..."
+```
+
+<div dir="rtl">
+
+**نکته:** مقدارهای `ttsEngine`: موتور هوشمند = ۱، موتور با هوش مصنوعی بومی = ۲ و هوش مصنوعی خارجی = ۳.
+
+### استعلام سامانه ثنا — Sana
+
+استعلام داشتن یا نداشتن شماره ثنا برای شخص حقیقی یا حقوقی.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/sana.php';
 
-$result = apiir_sana('0010007700');
+$result = apiir_sana('0010007700', false);
 
-if ($result['success']) {
-    $ok = ($result['data'] === true);
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo $result['data'] ? 'ثبت‌نام ثنا دارد' : 'ثبت‌نام ثنا ندارد';
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 true
 ```
 
----
+<div dir="rtl">
 
-### UnpaidCheque — استعلام تعداد چک برگشتی
+**نکته:** برای شخص حقوقی، `true` را در `isCompany` بدهید.
 
-استعلام تعداد و مبلغ چک‌های برگشتی فرد برای ارزیابی ریسک اعتباری (ارائه به کسب‌وکارها در سطح ۲).
+### استعلام تعداد چک برگشتی — UnpaidCheque
 
-**پارامترها:**
+استعلام تعداد و مبلغ چک‌های برگشتی (سطح ۲).
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/unpaid-cheque.php';
 
 $result = apiir_unpaid_cheque('0010007700');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['count']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['count']) . ' | ' . esc_html($result['data']['sumAmount']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "count": 2,
-  "sumAmount": 150000000,
-  "sumBouncedAmount": 120000000
+  "count": 0,
+  "sumAmount": 250000000,
+  "sumBouncedAmount": 250000000
 }
 ```
 
----
+<div dir="rtl">
 
-### UnpaidChequeLite — استعلام تعداد چک برگشتی Lite
+**نکته:** این سرویس به کسب‌وکارهای سطح ۲ ارائه می‌شود.
 
-استعلام تعداد چک‌های برگشتی فرد؛ نسخه‌ی سبک برای ارزیابی ریسک اعتباری.
+### استعلام تعداد چک برگشتی Lite — UnpaidChequeLite
 
-**پارامترها:**
+استعلام فقط تعداد چک‌های برگشتی فرد.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/unpaid-cheque-lite.php';
 
 $result = apiir_unpaid_cheque_lite('0010007700');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['count']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['count']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "count": 2
+  "count": 0
 }
 ```
 
----
+<div dir="rtl">
 
-### UnpaidChequePro — استعلام تعداد چک برگشتی پرو
+### استعلام تعداد چک برگشتی پرو — UnpaidChequePro
 
-استعلام تعداد، مبلغ و فهرست چک‌های برگشتی همراه با اطلاعات شعبه‌ی برگشت‌دهنده (فقط شرکت‌ها و سازمان‌ها).
+استعلام تعداد، مبلغ و فهرست چک‌های برگشتی با شعبه.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/unpaid-cheque-pro.php';
 
 $result = apiir_unpaid_cheque_pro('0010007700');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['nationalCode']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['chequeList'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['amount']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "nationalCode": "0010007700",
-  "legalId": null,
-  "name": "علی محمدی",
-  "count": 1,
+  "nationalCode": "0012345678",
+  "legalId": "10101234567",
+  "name": "رضا محمدی",
+  "count": 0,
   "chequeList": [
     {
-      "accountNumber": "0100000000000",
-      "amount": "50000000",
-      "bouncedAmount": "50000000",
-      "bankCode": "012",
-      "branchCode": "1234",
-      "branchDescription": "بانک ملت شعبه مرکزی",
-      "dishonoringBranchName": "شعبه مرکزی",
-      "dishonorReason": "کسری موجودی",
-      "branchCodeBounced": "1234",
-      "chequeDate": "1402/06/01",
-      "backDate": "1402/06/05",
-      "chequeID": "111110010007700",
-      "chequeNumber": "123456"
+      "accountNumber": "IR120180000000123456789012",
+      "amount": "250000000",
+      "bouncedAmount": "250000000",
+      "bankCode": "18",
+      "branchCode": "00125",
+      "branchDescription": "بانک تجارت - شعبه مرکزی",
+      "dishonoringBranchName": "بانک تجارت - شعبه ولیعصر",
+      "dishonorReason": "حساب دارای کسری موجودی است.",
+      "branchCodeBounced": "00151",
+      "chequeDate": "14030120",
+      "backDate": "14030122",
+      "chequeID": "1234567890123456",
+      "chequeNumber": "0001234567"
     }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### ChequeColor — استعلام رنگ چک صیادی
+**نکته:** این سرویس به شرکت‌ها و سازمان‌ها ارائه می‌شود.
 
-دریافت وضعیت اعتباری صادرکننده‌ی چک به‌صورت رنگ برای تعیین ریسک معامله.
+### استعلام رنگ چک صیادی — ChequeColor
 
-**پارامترها:**
+استعلام رنگ چک صیادی برای سنجش ریسک معامله.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `isCompany` | boolean | بله | حقوقی یا حقیقی — پیش‌فرض در SDK: `false` | `false` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `is_company` | بولی | بله | شخص حقوقی `true` و شخص حقیقی `false` | `false` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/cheque-color.php';
 
-$result = apiir_cheque_color('0010007700');
+$result = apiir_cheque_color('0010007700', false);
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['chequeColor']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['chequeColor']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
@@ -1937,1146 +2254,1351 @@ if ($result['success']) {
 }
 ```
 
-**نکته:** `chequeColorCode`: سفید=1 زرد=2 نارنجی=3 قهوه‌ای=4 قرمز=5.
+<div dir="rtl">
 
----
+**نکته:** مقدارهای `chequeColorCode`: سفید = ۱، زرد = ۲، نارنجی = ۳، قهوه‌ای = ۴ و قرمز = ۵.
 
-### ChequeInfo — استعلام مشخصات چک صیادی
+### استعلام مشخصات چک صیادی — ChequeInfo
 
-دریافت اطلاعات کامل یک چک صیادی (دارنده، شبا، سریال، تاریخ صدور و نوع چک) با شناسه‌ی چک.
+استعلام مشخصات کامل چک صیادی با شناسه چک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `chequeID` | string | بله | شناسه چک صیاد | `111110010007700` |
+| `cheque_id` | رشته | بله | شناسه چک صیادی | `111110010007700` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/cheque-info.php';
 
 $result = apiir_cheque_info('111110010007700');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['iban']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['name']) . ' | ' . esc_html($result['data']['iban']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "iban": "IR820540102680020817909002",
-  "issuedDate": "1402/01/01",
-  "expirationDate": "1405/01/01",
-  "serialNumber": "123456",
-  "seriesNumber": "12",
+  "issuedDate": "1403/01/15",
+  "expirationDate": "1406/01/15",
+  "serialNumber": "12345678",
+  "seriesNumber": "987654",
   "chequeType": "BANS",
-  "branchCode": "1234",
+  "branchCode": "1026",
   "name": "علی محمدی"
 }
 ```
 
-**نکته:** `chequeType`: BANS = عادی، CHD = الکترونیک، CHS = موردی، CHT = بانکی.
+<div dir="rtl">
 
----
+**نکته:** مقدارهای `chequeType`: عادی `BANS`، الکترونیک `CHD`، موردی `CHS` و بانکی `CHT`.
 
-### License — استعلام اعتبار مجوز شغلی
+### استعلام اعتبار مجوز شغلی — License
 
-استعلام اعتبار مجوز شغلی (پروانه کسب) شخصی یا شرکتی با کد پیگیری مجوز.
+استعلام اعتبار مجوز شغلی (پروانه کسب) با کد پیگیری.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `trackingCode` | string | بله | کد پیگیری مجوز | `BL123456` |
+| `tracking_code` | رشته | بله | کد پیگیری مجوز | `BL123456` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/license.php';
 
 $result = apiir_license('BL123456');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['title']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['title']) . ' | ' . esc_html($result['data']['expireDate']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "title": "پروانه کسب",
+  "title": "خدمات نرم افزاری",
   "trackingCode": "BL123456",
-  "isuuer": "اتحادیه ...",
-  "fullName": "علی محمدی",
-  "fatherName": "حسن",
+  "isuuer": "اتاق اصناف",
+  "fullName": "علی رضایی",
+  "fatherName": "محمد",
   "nationalCode": "0010007700",
-  "phone": "02112345678",
-  "issueDate": "1400/01/01",
-  "expireDate": "1405/01/01",
+  "phone": "09120000000",
+  "issueDate": "1402/01/01",
+  "expireDate": "1402/01/01",
   "province": "تهران",
   "city": "تهران",
-  "address": "تهران، ...",
-  "postalCode": "1234567890"
+  "address": "",
+  "postalCode": ""
 }
 ```
 
-**نکته:** نام فیلد صادرکننده در OpenAPI عیناً `isuuer` است.
+<div dir="rtl">
 
----
+### استعلام اعتبار پروانه پزشکی — MedicalLicense
 
-### MedicalLicense — استعلام اعتبار پروانه پزشکی
+استعلام اعتبار پروانه پزشکی.
 
-استعلام اعتبار پروانه پزشکی و فهرست مجوزهای یک پزشک.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `medicalCode` | string | بله | کد پیگیری مجوز (کد نظام پزشکی) | `BL123456` |
+| `medical_code` | رشته | بله | کد پیگیری مجوز | `BL123456` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/medical-license.php';
 
 $result = apiir_medical_license('BL123456');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['firstName']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['firstName']) . ' | ' . esc_html($result['data']['lastName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "firstName": "علی",
   "lastName": "محمدی",
   "medicalCode": "123456",
-  "degree": "دکترای پزشکی",
+  "degree": "پزشک عمومی",
   "city": "تهران",
-  "membershipType": "دائم",
+  "membershipType": "عضو اصلی",
   "licenses": [
     {
-      "licenseType": "مطب",
+      "licenseType": "مجوز فعالیت",
       "licenseCity": "تهران",
       "relatedDegree": "پزشک عمومی",
-      "expireDate": "1405/01/01",
-      "qrCodeBase64": "iVBORw0KGgo...",
-      "isActive": true
+      "expireDate": "1404/12/29",
+      "qrCodeBase64": "iVBORw0KGgoAAAANSUhEUgAAAAUA...",
+      "isActive": false
     }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### ActiveLoans — استعلام تسهیلات فعال بانکی
+### استعلام تسهیلات فعال بانکی — ActiveLoans
 
-مشاهده‌ی تسهیلات و وام‌های فعال مشتری همراه با مانده بدهی، سررسیدگذشته و معوق.
+استعلام تسهیلات و وام‌های فعال، مانده بدهی و معوقات.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/active-loans.php';
 
 $result = apiir_active_loans('0010007700');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['count']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['count']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "count": 1,
+  "count": 3,
   "info": {
-    "nationalCode": "0010007700",
-    "name": "علی محمدی",
-    "totalAmount": 500000000,
-    "debtTotalAmount": 300000000,
-    "pastExpiredTotalAmount": 0,
-    "deferredTotalAmount": 0,
-    "suspiciousTotalAmount": 0,
-    "dishonored": 0
+    "nationalCode": "0012345678",
+    "name": "علی طهرانی",
+    "totalAmount": 2500000000,
+    "debtTotalAmount": 1450000000,
+    "pastExpiredTotalAmount": 320000000,
+    "deferredTotalAmount": 180000000,
+    "suspiciousTotalAmount": 95000000,
+    "dishonored": 120000000
   }
 }
 ```
 
-**نکته:** مبالغ به ریال و از نوع عدد صحیح ۶۴ بیتی هستند.
+<div dir="rtl">
 
----
+### استعلام وضعیت پاسپورت — PassportStatus
 
-### PassportStatus — استعلام وضعیت پاسپورت
+استعلام اعتبار و وضعیت گذرنامه‌ی فرد.
 
-استعلام اعتبار و وضعیت گذرنامه‌ی فرد؛ مناسب فعالان حوزه‌ی گردشگری.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/passport-status.php';
 
 $result = apiir_passport_status('0010007700', '09120000000');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['hasRequest']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['passportStatus']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "hasRequest": true,
-  "requestStatus": "صادر شده",
-  "requestDate": "1402/01/01",
-  "postalTrackingCode": "1234567890",
-  "hasPassport": true,
+  "hasRequest": false,
+  "requestStatus": "ثبت نشده",
+  "requestDate": "1404/01/01",
+  "postalTrackingCode": "PT123456789",
+  "hasPassport": false,
   "passportNumber": "A12345678",
-  "issueDate": "1402/02/01",
-  "expirationDate": "1407/02/01",
-  "passportStatus": "معتبر",
+  "issueDate": "1404/01/15",
+  "expirationDate": "1414/01/15",
+  "passportStatus": "فعال",
   "personFound": true
 }
 ```
 
----
+<div dir="rtl">
 
-### DrivingScore — استعلام نمره منفی گواهینامه
+### استعلام نمره منفی گواهینامه — DrivingScore
 
-دریافت نمرات منفی و تعداد خلافی ثبت‌شده روی گواهینامه‌ی رانندگی.
+استعلام نمره منفی گواهینامه و اجازه‌ی رانندگی.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `mobile` | string | بله | شماره موبایل | `09120000000` |
-| `licenseNumber` | string | بله | شماره گواهینامه | `20983905093` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
+| `license_number` | رشته | بله | شماره گواهینامه | `20983905093` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/driving-score.php';
 
 $result = apiir_driving_score('0010007700', '09120000000', '20983905093');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['licenseNumber']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['licenseNumber']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "licenseNumber": "20983905093",
-  "negativeScore": 0,
-  "offenseCount": 0,
-  "rule": null
+  "negativeScore": 3,
+  "drivePermission": true
 }
 ```
 
----
+<div dir="rtl">
 
-### DrivingLisense — استعلام گواهینامه رانندگی قدیم
+### استعلام گواهینامه رانندگی جدید — DrivingLicense
 
-بررسی اعتبار گواهینامه‌های رانندگی فرد (نسخه‌ی قدیم سرویس).
+استعلام اعتبار گواهینامه رانندگی (نسخه جدید).
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
+| `national_code` | رشته | بله | کد ملی یا شناسه ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120000000` |
 
-**نمونه کد:**
-
-```php
-require_once plugin_dir_path(__FILE__) . 'apiir/services/driving-lisense.php';
-
-$result = apiir_driving_lisense('0010007700', '09120000000');
-
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['lisenses']
-}
-```
-
-**نمونه خروجی `data`:**
-
-```json
-{
-  "lisenses": [
-    {
-      "nationalCode": "0010007700",
-      "firstName": "علی",
-      "lastName": "محمدی",
-      "title": "پایه سوم",
-      "requestDate": "1395/01/01",
-      "confirmDate": "1395/01/10",
-      "printDate": "1395/01/15",
-      "postalBarcode": "1234567890",
-      "rahvarStatus": "صادر شده",
-      "lisenseNumber": "20983905093",
-      "validYears": "10"
-    }
-  ]
-}
-```
-
-**نکته:** املای `DrivingLisense` و فیلدهای `lisenses` / `lisenseNumber` عیناً مطابق OpenAPI است.
-
----
-
-### DrivingLicense — استعلام گواهینامه رانندگی جدید
-
-بررسی اعتبار گواهینامه‌های رانندگی فرد (نسخه‌ی جدید سرویس).
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
-|---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی یا شناسه ملی | `0010007700` |
-| `mobile` | string | بله | موبایل با فرمت 09120001111 | `09120000000` |
-
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/driving-license.php';
 
 $result = apiir_driving_license('0010007700', '09120000000');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['licenses']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['licenses'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['licenseType']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "licenses": [
     {
-      "nationalCode": "0010007700",
+      "nationalCode": "0012345678",
       "firstName": "علی",
-      "lastName": "محمدی",
-      "licenseNumber": "20983905093",
-      "licenseStatus": "معتبر",
+      "lastName": "رضایی",
+      "licenseNumber": "9901234567",
+      "licenseStatus": "تحویل به پست",
       "licenseType": "پایه سوم",
-      "requestDate": "1395/01/01",
-      "confirmDate": "1395/01/10",
-      "issueDate": "1395/01/12",
-      "printDate": "1395/01/15",
+      "requestDate": "1404/01/01",
+      "confirmDate": "1404/01/02",
+      "issueDate": "1404/01/03",
+      "printDate": "1404/01/03",
       "validityYears": "10",
-      "postalBarcode": "1234567890"
+      "postalBarcode": "12345678901234567890"
     }
   ]
 }
 ```
 
----
+<div dir="rtl">
 
-### MilitaryStatus — استعلام خدمت سربازی
+### استعلام خدمت سربازی — MilitaryStatus
 
-استعلام وضعیت نظام وظیفه‌ی فرد با کد ملی و تاریخ تولد؛ مناسب فرآیندهای استخدامی و اداری.
+استعلام وضعیت نظام وظیفه با کد ملی و تاریخ تولد.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی شخص جهت استعلام وضعیت نظام وظیفه | `0012345678` |
-| `birthDate` | string | بله | تاریخ تولد شخص به فرمت yyyy/mm/dd | `1370/05/20` |
+| `national_code` | رشته | بله | کد ملی | `0012345678` |
+| `birth_date` | رشته | بله | تاریخ تولد شمسی با قالب 1370/05/20 | `1370/05/20` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/military-status.php';
 
 $result = apiir_military_status('0012345678', '1370/05/20');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['isAllowed']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['isAllowed']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "isAllowed": true
+  "isAllowed": false
 }
 ```
 
-**نکته:** تاریخ تولد شمسی با فرمت `yyyy/mm/dd` (مثال: `1370/05/20`).
+<div dir="rtl">
 
----
+### استعلام پلاک های فعال پرو — ActivePlatesPro
 
-### ActivePlates — استعلام پلاک های فعال
+فهرست پلاک‌های فعال فرد فقط با کد ملی، همراه با محل شماره‌گذاری.
 
-دریافت فهرست کامل پلاک‌های فرد همراه با وضعیت فعال یا فک‌شده، تاریخ و توضیحات فک.
-
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی صاحب خودرو | `0057684356` |
-| `mobile` | string | بله | شماره موبایل صاحب خودرو | `09123456789` |
+| `national_code` | رشته | بله | کد ملی | `0057684356` |
 
-**نمونه کد:**
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/active-plates-pro.php';
+
+$result = apiir_active_plates_pro('0057684356');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['plateNumber']) . '</p>';
+}
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+[
+  {
+    "plateID": "123456",
+    "plateStatus": {
+      "id": 1,
+      "description": "فعال"
+    },
+    "detachDate": null,
+    "plateCode": "110121111",
+    "plateNumber": "ایران 11 – 1111 ب 11",
+    "numberingPlaceCode": "10",
+    "numberingPlaceDescription": "تهران"
+  }
+]
+```
+
+<div dir="rtl">
+
+**نکته:** فهرست ممکن است خالی باشد.
+
+### استعلام پلاک های فعال — ActivePlates
+
+فهرست پلاک‌های فعال فرد با وضعیت فک و تاریخ.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0057684356` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09121119999` |
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/active-plates.php';
 
-$result = apiir_active_plates('0057684356', '09123456789');
+$result = apiir_active_plates('0057684356', '09121119999');
 
-if ($result['success']) {
-    $items = $result['data']; // آرایه‌ای از آبجکت‌ها — مثال: $items[0]['nationalCode']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['plateNumber']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 [
   {
     "nationalCode": "0057684356",
-    "plateNumber": "ایران 11 – 1111 ب 11",
+    "plateNumber": "ایران 68 - 245 ج 12",
     "revoked": false,
-    "revokedDate": null,
-    "revokedDescription": null,
-    "serialNumber": "123456"
+    "revokedDate": "1401/1/1 13:23:40",
+    "revokedDescription": "شماره گذاری تهران - دارای مالک - پلاک آزاد",
+    "serialNumber": "10100448779921"
   }
 ]
 ```
 
-**نکته:** `data` یک آرایه (لیست) از پلاک‌ها است؛ ممکن است خالی باشد.
+<div dir="rtl">
 
----
+**نکته:** فهرست ممکن است خالی باشد.
 
-### PlateHistory — استعلام تاریخچه پلاک
+### استعلام تاریخچه پلاک — PlateHistory
 
-دریافت تاریخچه‌ی کامل یک پلاک شامل مدل خودرو، سال ساخت و تاریخ نصب و جداسازی.
+تاریخچه‌ی پلاک، مدل خودرو و تاریخ نصب و فک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `plateNumber` | string | بله | پلاک به فرمت: ایران 11 – 1111 ب 11 | `ایران 11 – 1111 ب 11` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/plate-history.php';
 
 $result = apiir_plate_history('0010007700', 'ایران 11 – 1111 ب 11');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['plateHistory']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['plateHistory'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['installDate']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "plateHistory": [
     {
       "vehicleSystem": "پژو",
-      "vehicleType": "سواری",
-      "installDate": "1398/01/01",
-      "detachDate": null,
-      "vehicleModel": "1398"
+      "vehicleType": "206 تیپ 5",
+      "installDate": "1402/01/01",
+      "detachDate": "1403/01/01",
+      "vehicleModel": "1400"
     }
   ],
-  "description": "فعال",
-  "serialNumber": "123456"
+  "description": "دارای مالک - نصب برروی وسیله",
+  "serialNumber": "123456789"
 }
 ```
 
-**نکته:** پلاک با فرمت `ایران 11 – 1111 ب 11` ارسال شود.
+<div dir="rtl">
 
----
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-### VehicleCard — استعلام کارت و سند خودرو
+### استعلام کارت و سند خودرو — VehicleDocument
 
-دریافت اطلاعات کارت خودرو و سند مالکیت برای تأیید اصالت مدارک در معاملات.
+استعلام وضعیت کارت خودرو و سند مالکیت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `plateNumber` | string | بله | پلاک به فرمت: ایران 11 – 1111 ب 11 | `ایران 11 – 1111 ب 11` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```php
-require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-card.php';
+require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-document.php';
 
-$result = apiir_vehicle_card('0010007700', 'ایران 11 – 1111 ب 11');
+$result = apiir_vehicle_document('0010007700', 'ایران 11 – 1111 ب 11');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['cardPostalBarcode']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['cardIssuanceDate']) . ' | ' . esc_html($result['data']['documentIssuanceDate']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "cardPostalBarcode": "1234567890",
-  "cardStatus": { "id": 1, "description": "صادر شده" },
-  "cardIssuanceDate": "2020-01-01T00:00:00",
-  "cardPrintDate": "2020-01-05T00:00:00",
-  "isSmart": true,
-  "cardType": { "id": 1, "description": "هوشمند" },
+  "cardStatus": {
+    "code": "1",
+    "description": "صادر شده"
+  },
+  "cardIssuanceDate": "1401/02/10",
+  "cardPrintDate": "1401/02/12",
+  "isSmartCard": true,
+  "cardType": {
+    "code": "1",
+    "description": "کارت هوشمند"
+  },
+  "cardPostalBarcode": "123456789012345678901234",
   "documentStatus": 1,
-  "documentIssuanceDate": "2020-01-01T00:00:00",
-  "documentPrintDate": "2020-01-05T00:00:00",
-  "documentType": { "id": 1, "description": "سند مالکیت" }
+  "documentIssuanceDate": "1401/02/10",
+  "documentPrintDate": "1401/02/12",
+  "documentType": {
+    "code": "1",
+    "description": "سند تک‌برگ"
+  },
+  "documentPostalBarcode": "123456789012345678901234"
 }
 ```
 
-**نکته:** طبق توضیح OpenAPI، فرمت صحیح درج پلاک به‌صورت `635ب11ایران20` است؛ مقدار نمونه‌ی پارامتر `ایران 11 – 1111 ب 11` است.
+<div dir="rtl">
 
----
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`.
 
-### VehicleInfo — استعلام مشخصات و مدل خودرو
+### وب سرویس معاینه فنی خودرو — TechnicalInspection
 
-دریافت شماره موتور، شماره شاسی، شماره VIN و مدل خودرو با کد ملی و شماره پلاک.
+استعلام معاینه فنی خودرو یا موتورسیکلت و تاریخ انقضای آن.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `plateNumber` | string | بله | پلاک به فرمت: ایران 11 – 1111 ب 11 | `ایران 11 – 1111 ب 11` |
+| `plate_number` | رشته | بله | پلاک خودرو یا موتورسیکلت | `ایران 11 - 1111 ب 11` |
 
-**نمونه کد:**
+</div>
 
 ```php
-require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-info.php';
+require_once plugin_dir_path(__FILE__) . 'apiir/services/technical-inspection.php';
 
-$result = apiir_vehicle_info('0010007700', 'ایران 11 – 1111 ب 11');
+$result = apiir_technical_inspection('ایران 11 - 1111 ب 11');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['name']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['statusDescription']) . ' | ' . esc_html($result['data']['expirationDate']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "name": "پژو 206",
-  "engineNumber": "12345678",
-  "chassisNumber": "NAAP03EE1EJ123456",
-  "vin": "NAAP03EE1EJ123456",
-  "model": 1398
+  "vehicle": "سواری",
+  "model": "1400",
+  "statusDescription": "معتبر",
+  "testType": "ادواری",
+  "expirationDate": "1404/05/01"
 }
 ```
 
-**نکته:** طبق توضیح OpenAPI، پلاک از چپ به راست وارد شود: ابتدا عدد، سپس حرف، سپس عدد سه‌رقمی و بعد عدد دورقمی بخش ایران (نمونه: `11188ب12`).
+<div dir="rtl">
 
----
+**نکته:** پلاک خودرو ۹ رقمی و پلاک موتورسیکلت ۱۳ رقمی است.
 
-### VehicleViolation — وب سرویس استعلام خلافی خودرو
+### وب سرویس استعلام جمعی خلافی خودرو — VehicleViolationSummary
 
-استعلام فهرست خلافی‌های خودرو همراه با مبلغ کل و تعداد.
+استعلام جمع خلافی‌های خودرو با شناسه قبض و پرداخت.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `nationalCode` | string | بله | کد ملی | `0010007700` |
-| `mobile` | string | بله | شماره موبایل | `09120001111` |
-| `plateNumber` | string | بله | پلاک به فرمت: ایران 11 – 1111 ب 11 | `ایران 11 – 1111 ب 11` |
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
 
-**نمونه کد:**
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-violation-summary.php';
+
+$result = apiir_vehicle_violation_summary('0010007700', '09120001111', 'ایران 11 – 1111 ب 11');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']['warningPrice']) . ' | ' . esc_html($result['data']['billID']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765"
+}
+```
+
+<div dir="rtl">
+
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
+
+### وب سرویس استعلام خلافی خودرو — VehicleViolation
+
+استعلام خلافی‌های خودرو با جزئیات هر تخلف.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `national_code` | رشته | بله | کد ملی | `0010007700` |
+| `mobile` | رشته | بله | شماره موبایل با قالب 09120001111 | `09120001111` |
+| `plate_number` | رشته | بله | پلاک خودرو | `ایران 11 – 1111 ب 11` |
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/vehicle-violation.php';
 
 $result = apiir_vehicle_violation('0010007700', '09120001111', 'ایران 11 – 1111 ب 11');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['violations']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+foreach ($result['data']['warnings'] ?? [] as $item) {
+    echo '<p>' . esc_html($item['finalPrice']) . '</p>';
 }
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "violations": [
+  "warnings": [
     {
-      "id": "1234567890",
-      "type": "سرعت غیرمجاز",
-      "description": "دوربین",
-      "code": "2001",
-      "price": 1000000,
-      "city": "تهران",
-      "location": "بزرگراه ...",
-      "serial": "...",
-      "dataValue": "",
-      "barcode": "...",
-      "license": "ایران 11 – 1111 ب 11",
-      "billId": "1234567890",
-      "paymentId": "1234567890",
-      "date": "1402/06/01",
-      "dateEn": "2023-08-23T00:00:00",
-      "isPayable": true,
-      "policemanCode": "",
-      "hasImage": true
+      "serialNumber": "987654321",
+      "violationOccureDate": "1403/07/15",
+      "violationOccureTime": "08:45",
+      "violationDeliveryType": {
+        "description": "دوربین"
+      },
+      "violationAddress": "تهران، بزرگراه همت",
+      "violationType": {
+        "code": "2008",
+        "description": "سرعت غیرمجاز"
+      },
+      "finalPrice": "2500000",
+      "billID": "1100151403410",
+      "payID": "12500134",
+      "hasImage": "1",
+      "warningID": "1234",
+      "investigationAbility": "0",
+      "warningDetailID": "5678"
     }
   ],
-  "totalAmount": 1000000,
-  "count": 1
+  "plateDictation": "یازده ب یک‌صد و یازده ایران یازده",
+  "plateChar": "ایران 11 – 1111 ب 11",
+  "complaintStatus": "0",
+  "complaintDescription": null,
+  "updateDate": "1403/08/01",
+  "inquiryDate": "1403/08/02",
+  "inquiryTime": "10:30",
+  "priceStatus": "دارای بدهی",
+  "pageCount": 1,
+  "trackingCode": "123456",
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "warningPrice": "2500000",
+  "inquiryPrice": "2500000",
+  "enforcementInquiryNumber": "98765",
+  "warningId": "1234",
+  "inquiryPriceDictation": "دو میلیون و پانصد هزار ریال"
 }
 ```
 
----
+<div dir="rtl">
 
-### NationalityStatus — استعلام وضعیت اتباع
+**نکته:** قالب پلاک: `ایران 11 – 1111 ب 11`. مبلغ‌ها به ریال است.
 
-استعلام اطلاعات و اعتبار کارت اتباع از مراجع انتظامی.
+### استعلام وضعیت اتباع — NationalityStatus
 
-**پارامترها:**
+استعلام اعتبار کارت اتباع از مراجع انتظامی.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `code` | string | بله | کد | `121302310622` |
-| `codeType` | integer | بله | کد شناسایی تبعه=1 فیدا=2 شناسه فراگیر ناجا=3 کد یکتا=4 — پیش‌فرض در SDK: `2` | `2` |
+| `code` | رشته | بله | کد تبعه، متناسب با `codeType` | `121302310622` |
+| `code_type` | عدد صحیح | بله | نوع کد؛ مقدارها در نکته آمده است | `2` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/nationality-status.php';
 
-$result = apiir_nationality_status('121302310622');
+$result = apiir_nationality_status('121302310622', 2);
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['id']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['firstName']) . ' | ' . esc_html($result['data']['lastName']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "id": 1,
-  "uniqeCode": 1234567890,
-  "fidaCode": 121302310622,
-  "birthDate": "1990-01-01T00:00:00",
-  "birthDatePersian": "1368/10/11",
-  "firstName": "...",
-  "lastName": "...",
-  "fatherName": "...",
-  "grandFatherName": "...",
+  "uniqeCode": 12345678901234,
+  "fidaCode": 987654321,
+  "birthDate": "2025-12-31T00:00:00",
+  "birthDatePersian": "1370/01/01",
+  "firstName": "علی",
+  "lastName": "رضایی",
+  "fatherName": "محمد",
+  "grandFatherName": "حسین",
   "gender": 1,
-  "provinceID": 1,
+  "provinceID": 10,
   "province": "تهران",
   "nationalityID": 1,
   "nationalityName": "افغانستان",
   "status": 1,
-  "familyID": 123456,
-  "exit": false,
-  "identityCode": 123456789,
-  "relative": 1,
-  "education": 1,
+  "familyID": 1234567890,
+  "exit": true,
+  "identityCode": 1234567890,
+  "relative": 0,
+  "education": 0,
   "isActive": true,
   "deleteAt": ""
 }
 ```
 
-**نکته:** `codeType`: کد شناسایی تبعه=1، فیدا=2، شناسه فراگیر ناجا=3، کد یکتا=4.
+<div dir="rtl">
 
----
+**نکته:** مقدارهای `codeType`: کد شناسایی تبعه = ۱، فیدا = ۲، شناسه فراگیر ناجا = ۳ و کد یکتا = ۴.
 
-### WatterBill — وب سرویس قبض آب
+### وب سرویس قبض آب — WatterBill
 
-بررسی وضعیت پرداخت و بدهی قبض آب با شناسه قبض.
+بررسی وضعیت پرداخت و بدهی قبض آب.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه قبض | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/watter-bill.php';
 
 $result = apiir_watter_bill('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['amount']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
 
-**نکته:** املای `WatterBill` عیناً مطابق OpenAPI است.
+<div dir="rtl">
 
----
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-### WatterBillInfo — وب سرویس قبض آب با جزئیات
+### وب سرویس قبض آب با جزئیات — WatterBillInfo
 
-بررسی وضعیت پرداخت قبض آب همراه با مشخصات مشترک، آدرس و اطلاعات کنتور.
+وضعیت پرداخت قبض آب به‌همراه مشخصات مشترک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه قبض | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/watter-bill-info.php';
 
 $result = apiir_watter_bill_info('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['info']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "info": {
-    "ownerName": "علی محمدی",
-    "address": "تهران، ...",
+    "ownerName": "نسیم مطهری",
+    "address": "تهران تهران خیایان مطهری",
     "postalCode": "1234567890",
     "usageType": "خانگی",
-    "meterNumber": "123456",
-    "fileNumber": "1234",
+    "meterNumber": "987654",
+    "fileNumber": "101",
     "city": "تهران",
-    "capacity": 10,
-    "previousReadDate": "1402/11/01",
-    "currentReadDate": "1403/01/01",
-    "currentConsumption": 30,
-    "previousNumber": 1000,
-    "currentNumber": 1030
+    "capacity": 25,
+    "previousReadDate": "1402/1/1",
+    "currentReadDate": "1402/1/1",
+    "currentConsumption": 150,
+    "previousNumber": 1050,
+    "currentNumber": 1150
   },
   "print": "...",
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
 
----
+<div dir="rtl">
 
-### GasBill — وب سرویس قبض گاز
+**نکته:** املای نام سرویس همان املای رسمی OpenAPI است.
 
-بررسی وضعیت پرداخت و بدهی قبض گاز با شناسه قبض.
+### وب سرویس قبض گاز — GasBill
 
-**پارامترها:**
+بررسی وضعیت پرداخت و بدهی قبض گاز.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه قبض | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/gas-bill.php';
 
 $result = apiir_gas_bill('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['amount']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
 
----
+<div dir="rtl">
 
-### GasBillInfo — وب سرویس قبض گاز با جزئیات
+### وب سرویس قبض گاز با جزئیات — GasBillInfo
 
-بررسی وضعیت پرداخت و بدهی قبض گاز همراه با مشخصات اشتراک.
+وضعیت پرداخت قبض گاز به‌همراه مشخصات اشتراک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه اشتراک | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه اشتراک | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/gas-bill-info.php';
 
 $result = apiir_gas_bill_info('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['info']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "info": {
-    "ownerName": "علی محمدی",
-    "address": "تهران، ...",
+    "ownerName": "نسیم مطهری",
+    "address": "تهران تهران خیایان مطهری",
     "postalCode": "1234567890",
     "usageType": "خانگی",
-    "meterNumber": "123456",
-    "fileNumber": "1234",
+    "meterNumber": "987654",
+    "fileNumber": "101",
     "city": "تهران",
-    "capacity": 10,
-    "previousReadDate": "1402/11/01",
-    "currentReadDate": "1403/01/01",
-    "currentConsumption": 30,
-    "previousNumber": 1000,
-    "currentNumber": 1030
+    "capacity": 25,
+    "previousReadDate": "1402/1/1",
+    "currentReadDate": "1402/1/1",
+    "currentConsumption": 150,
+    "previousNumber": 1050,
+    "currentNumber": 1150
   },
   "print": "...",
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
 
----
+<div dir="rtl">
 
-### PowerBill — وب سرویس قبض برق
+**نکته:** در این سرویس، `billID` شناسه اشتراک است.
 
-بررسی وضعیت پرداخت و بدهی قبض برق با شناسه قبض.
+### وب سرویس قبض برق — PowerBill
 
-**پارامترها:**
+بررسی وضعیت پرداخت و بدهی قبض برق.
 
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه قبض | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/power-bill.php';
 
 $result = apiir_power_bill('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['amount']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
 
----
+<div dir="rtl">
 
-### PowerBillInfo — وب سرویس قبض برق با جزئیات
+### وب سرویس قبض برق با جزئیات — PowerBillInfo
 
-بررسی وضعیت پرداخت قبض برق همراه با مشخصات مشترک و اطلاعات کنتور.
+وضعیت پرداخت قبض برق به‌همراه مشخصات مشترک.
 
-**پارامترها:**
-
-| نام | نوع | اجباری | توضیح | نمونه مقدار |
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
 |---|---|---|---|---|
-| `billID` | string | بله | شناسه قبض | `1100151403410` |
+| `bill_id` | رشته | بله | شناسه قبض | `1100151403410` |
 
-**نمونه کد:**
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/power-bill-info.php';
 
 $result = apiir_power_bill_info('1100151403410');
 
-if ($result['success']) {
-    $info = $result['data']; // آرایه‌ی انجمنی — مثال: $info['info']
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
 }
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
 ```
 
-**نمونه خروجی `data`:**
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
 
 ```json
 {
   "info": {
-    "ownerName": "علی محمدی",
-    "address": "تهران، ...",
+    "ownerName": "نسیم مطهری",
+    "address": "تهران تهران خیایان مطهری",
     "postalCode": "1234567890",
     "usageType": "خانگی",
-    "meterNumber": "123456",
-    "fileNumber": "1234",
+    "meterNumber": "987654",
+    "fileNumber": "101",
     "city": "تهران",
     "capacity": 25,
-    "previousReadDate": "1402/11/01",
-    "currentReadDate": "1403/01/01",
-    "currentConsumption": 300,
-    "previousNumber": 10000,
-    "currentNumber": 10300
+    "previousReadDate": "1402/1/1",
+    "currentReadDate": "1402/1/1",
+    "currentConsumption": 150,
+    "previousNumber": 1050,
+    "currentNumber": 1150
   },
   "print": "...",
-  "amount": 250000,
+  "amount": 150000,
   "billID": "1100151403410",
-  "payID": "12345678",
-  "date": "1403/01/01"
+  "payID": "987654321",
+  "date": "1404/01/01"
 }
 ```
+
+<div dir="rtl">
+
+### وب سرویس قبض موبایل — MobileBill
+
+بررسی وضعیت پرداخت و بدهی قبض موبایل.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `mobile` | رشته | بله | شماره موبایل | `09120000000` |
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/mobile-bill.php';
+
+$result = apiir_mobile_bill('09120000000');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
+
+### وب سرویس قبض تلفن ثابت — TelBill
+
+بررسی وضعیت پرداخت و بدهی قبض تلفن ثابت.
+
+| پارامتر | نوع | اجباری | توضیح | نمونه‌مقدار |
+|---|---|---|---|---|
+| `tel` | رشته | بله | شماره تلفن ثابت همراه با کد شهر | `02188001111` |
+
+</div>
+
+```php
+require_once plugin_dir_path(__FILE__) . 'apiir/services/tel-bill.php';
+
+$result = apiir_tel_bill('02188001111');
+
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
+
+echo esc_html($result['data']['amount']) . ' | ' . esc_html($result['data']['payID']);
+```
+
+<div dir="rtl">
+
+نمونه‌ی `data`:
+
+</div>
+
+```json
+{
+  "amount": 125000,
+  "billID": "1100151403410",
+  "payID": "12500134",
+  "date": "1403/08/01"
+}
+```
+
+<div dir="rtl">
 
 ---
 
 ## ۷. سناریوهای پرکاربرد
 
-**الگوی پایه‌ی همه‌ی سناریوها:** اعتبارسنجی ورودی با توابع وردپرس (`sanitize_text_field`، `absint` و …) قبل از ارسال (تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود) → **یک فراخوانی** → بررسی `success` → تفسیر `data` مطابق نوع آن در OpenAPI → پیام مناسب به کاربر با `esc_html`.
+الگوی هر سناریو یکی است: بررسی ورودی، یک فراخوانی، بررسی `success` و سپس استفاده از `data`. اگر نتیجه ناموفق بود، برنامه پیام را نشان می‌دهد و متوقف می‌شود.
 
-**شکست یعنی توقف:** در هر سناریو، پس از `success === false` برنامه پیام را نمایش می‌دهد و متوقف می‌شود. هیچ فراخوانی خودکار دوم، هیچ fallback خودکار به سرویس دیگر، هیچ تلاش مجدد و هیچ زمان‌بندی با `wp_cron` برای تکرار.
+### ارسال کد تایید پیامکی — SmsOTP
 
-### سناریوی ۱ — کد یک‌بارمصرف پیامکی (`SmsOTP`، خروجی boolean) با انقضا
+کد با `random_int` ساخته و با `set_transient` برای سه دقیقه نگه‌داری می‌شود. بین دو ارسال به یک شماره ۱۲۰ ثانیه فاصله است.
 
-کد سمت برنامه با `random_int` تولید می‌شود، با `set_transient` و زمان انقضا ذخیره می‌شود و ارسال مجدد محدودیت زمانی دارد.
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/sms-otp.php';
 
-add_action('admin_post_nopriv_my_send_otp', function () {
-    check_admin_referer('my_send_otp');
-    $mobile = sanitize_text_field($_POST['mobile'] ?? '');
-
+add_action('admin_post_nopriv_my_plugin_send_otp', function () {
+    check_admin_referer('my_plugin_send_otp');
+    $mobile = sanitize_text_field(wp_unslash($_POST['mobile'] ?? ''));
     if (!preg_match('/^09\d{9}$/', $mobile)) {
-        wp_die('شماره موبایل نامعتبر است.');
+        wp_die('شماره موبایل درست نیست.');
     }
-    if (get_transient('my_otp_' . $mobile) !== false) {
-        wp_die('کد قبلاً ارسال شده است؛ تا انقضای آن صبر کنید.'); // محدودیت ارسال مجدد
+    if (get_transient('my_otp_wait_' . $mobile)) {
+        wp_die('کمی بعد دوباره درخواست دهید.');
     }
 
-    $code   = (string) random_int(100000, 999999);
+    $code   = (string)random_int(100000, 999999);
     $result = apiir_sms_otp($code, $mobile);
 
-    if (!$result['success']) {
-        wp_die(esc_html($result['message'])); // شکست یعنی توقف؛ تلاش مجدد نکنید
+    if (!$result['success'] || !$result['data']) {
+        wp_die(esc_html($result['message'] ?? 'کد ارسال نشد.'));
     }
 
-    set_transient('my_otp_' . $mobile, $code, 2 * MINUTE_IN_SECONDS);
-    wp_safe_redirect(add_query_arg('otp', 'sent', wp_get_referer()));
-    exit;
+    set_transient('my_otp_' . $mobile, $code, 180);
+    set_transient('my_otp_wait_' . $mobile, 1, 120);
+    echo 'کد تایید ارسال شد.';
 });
 ```
 
-بررسی کد واردشده: مقایسه + `get_transient` + `delete_transient` پس از مصرف.
+<div dir="rtl">
 
-```php
-add_action('admin_post_nopriv_my_verify_otp', function () {
-    check_admin_referer('my_verify_otp');
-    $mobile = sanitize_text_field($_POST['mobile'] ?? '');
-    $input  = sanitize_text_field($_POST['code'] ?? '');
-    $saved  = get_transient('my_otp_' . $mobile);
+هنگام بررسی کد، زمان انقضا را کنترل کنید و کد را پس از اولین استفاده‌ی موفق حذف کنید. کد را هرگز در پاسخ HTTP یا لاگ نیاورید.
 
-    if ($saved === false || !hash_equals($saved, $input)) {
-        wp_die('کد نادرست یا منقضی شده است.');
-    }
+### ارسال پیامک خدماتی — SendSms
 
-    delete_transient('my_otp_' . $mobile); // کد پس از مصرف حذف می‌شود
-    // ادامه‌ی منطق برنامه (ورود، ثبت‌نام و ...)
-});
-```
+شماره‌ها پیش از ارسال بررسی می‌شوند تا برای درخواست نادرست هزینه‌ای پرداخت نشود.
 
-> **هشدار:** کد را هرگز در پاسخ AJAX/REST یا لاگ برنگردانید؛ کد فقط از طریق پیامک به کاربر می‌رسد.
-
-### سناریوی ۲ — ارسال پیامک خدماتی (`SendSms`، خروجی عددی) از یک REST endpoint
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/send-sms.php';
 
-add_action('rest_api_init', function () {
-    register_rest_route('my-plugin/v1', '/notify', [
-        'methods'             => 'POST',
-        'permission_callback' => function () { return current_user_can('manage_options'); },
-        'callback'            => function (WP_REST_Request $request) {
-            $message = sanitize_textarea_field((string) $request->get_param('message'));
-            $mobiles = array_filter(array_map('sanitize_text_field', (array) $request->get_param('mobiles')));
+add_action('admin_post_my_plugin_send_sms', function () {
+    if (!current_user_can('manage_options') || !check_admin_referer('my_plugin_send_sms')) {
+        wp_die('دسترسی غیرمجاز');
+    }
+    $mobiles = ['09120001111', '09120002222'];
+    foreach ($mobiles as $mobile) {
+        if (!preg_match('/^09\d{9}$/', $mobile)) {
+            wp_die('شماره موبایل درست نیست: ' . esc_html($mobile));
+        }
+    }
 
-            if ($message === '' || count($mobiles) === 0) {
-                return new WP_Error('invalid', 'متن پیامک یا فهرست شماره‌ها خالی است.', ['status' => 400]);
-            }
+    $result = apiir_send_sms('بسته شما ارسال شد', $mobiles);
 
-            $result = apiir_send_sms($message, array_values($mobiles));
+    if (!$result['success']) {
+        wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+    }
 
-            if (!$result['success']) {
-                return new WP_Error('apiir', $result['message'], ['status' => 400]); // توقف؛ بدون تلاش مجدد
-            }
-
-            return ['sent' => true, 'value' => (int) $result['data']]; // data عددی است
-        },
-    ]);
+    echo 'پیامک ثبت شد. مقدار نتیجه: ' . esc_html($result['data']);
 });
 ```
 
-### سناریوی ۳ — استعلام نام دارنده‌ی شبا (`IbanInfo`، خروجی آبجکت) از admin-ajax
+<div dir="rtl">
+
+### نمایش نام دارنده‌ی شبا — IbanInfo
+
+پیش از واریز وجه، نام دارنده و بانک شبا را به کاربر نشان دهید.
+
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/iban-info.php';
 
-add_action('wp_ajax_my_iban_info', function () {
-    check_ajax_referer('my_iban_info');
-    if (!current_user_can('edit_posts')) {
-        wp_send_json_error('دسترسی غیرمجاز.', 403);
-    }
-
-    $iban = strtoupper(sanitize_text_field($_POST['iban'] ?? ''));
+add_action('admin_post_my_plugin_check_iban', function () {
+    check_admin_referer('my_plugin_check_iban');
+    $iban = strtoupper(sanitize_text_field(wp_unslash($_POST['iban'] ?? '')));
     if (!preg_match('/^IR\d{24}$/', $iban)) {
-        wp_send_json_error('شماره شبا نامعتبر است.', 400);
+        wp_die('شماره شبا درست نیست.');
     }
 
     $result = apiir_iban_info($iban);
-    if (!$result['success']) {
-        wp_send_json_error($result['message']); // شکست یعنی توقف
+
+    if (!$result['success'] || $result['data'] === null) {
+        wp_die(esc_html($result['message'] ?? 'اطلاعاتی پیدا نشد.'));
     }
 
-    $info = $result['data']; // آرایه‌ی انجمنی: name / bankName / active
-    wp_send_json_success([
-        'name'   => esc_html($info['name'] ?? ''),
-        'bank'   => esc_html($info['bankName'] ?? ''),
-        'active' => !empty($info['active']),
-    ]);
+    $info = $result['data'];
+    echo 'دارنده: ' . esc_html($info['name'] ?? '-') . '<br>';
+    echo 'بانک: ' . esc_html($info['bankName'] ?? '-') . '<br>';
+    echo $info['active'] ? 'شبا فعال است.' : 'شبا فعال نیست.';
 });
 ```
 
+<div dir="rtl">
+
 ---
 
-## ۸. تست بدون هزینه
+## ۸. بررسی اتصال و کلید
 
-سرویس `Echo` روی `https://s.api.ir/api/sandbox/echo` (در OpenAPI: `/api/Sandbox/Echo`) — **بدون هزینه، بدون نیاز به اعتبار، بدون استعلام**. برای بررسی صحت کلید و باز بودن مسیر خروجی هاست. این سرویس در OpenAPI وجود دارد و تابع `apiir_echo()` برای آن ساخته شده است.
+سرویس `Echo` رایگان است و ساختار پاسخ آن با بقیه یکسان است:
 
-نمونه‌ی تست اتصال هنگام فعال‌سازی افزونه، با نمایش نتیجه به‌صورت notice در پیشخوان:
+</div>
 
 ```php
 require_once plugin_dir_path(__FILE__) . 'apiir/services/echo.php';
 
-register_activation_hook(__FILE__, function () {
-    $result = apiir_echo('تست اتصال');
+$result = apiir_echo('علی');
 
-    $notice = $result['success']
-        ? 'اتصال به api.ir برقرار است و کلید معتبر است.'
-        : 'اتصال به api.ir ناموفق بود: ' . $result['message'];
+if (!$result['success']) {
+    wp_die(esc_html($result['message'] ?: 'درخواست ناموفق بود.'));
+}
 
-    set_transient('my_plugin_apiir_notice', $notice, MINUTE_IN_SECONDS);
-});
-
-add_action('admin_notices', function () {
-    $notice = get_transient('my_plugin_apiir_notice');
-
-    if ($notice === false) {
-        return;
-    }
-
-    delete_transient('my_plugin_apiir_notice');
-    echo '<div class="notice notice-info is-dismissible"><p>' . esc_html($notice) . '</p></div>';
-});
+echo $result['data']['tokenStatus'] ? 'اتصال و کلید درست است.' : 'کلید را در wp-config.php تنظیم کنید.';
 ```
 
-در پاسخ موفق، فیلد `data['tokenStatus']` وضعیت کلید شما را نشان می‌دهد.
+<div dir="rtl">
+
+- **اتصال:** اگر `success` برابر `true` بود، ارتباط با سرور برقرار است.
+- **کلید:** درستی کلید فقط از `data.tokenStatus` معلوم می‌شود، چون `Echo` با کلید نامعتبر هم پاسخ موفق می‌دهد.
 
 ---
 
 ## ۹. مدیریت خطا
 
-**قاعده‌ی تفسیر خروجی:** فقط `success` را بررسی کنید.
-
-- `success = true` یعنی پاسخ پردازش شده و قابل استفاده است و `data` نتیجه‌ی موردنظر را دارد.
-- هر چیزی غیر از آن یعنی ناموفق؛ دلیل در `message` و معادل عددی همان دلیل در `code` است.
-- مقدار `code` (از جمله `0`) رسیدن یا نرسیدن درخواست به سرور را تعیین نمی‌کند؛ از آن چنین تفسیری نکنید.
-- `code = 401` یعنی مشکل کلید (تعریف‌نشده، نامعتبر یا خارج از IP مجاز).
-
-**کد HTTP در این SDK وجود ندارد.** پاسخ سرور با هر کد HTTP (۲۰۰، ۴۰۱، ۵۰۰ و …) به همان قالب `success / code / message / data` تبدیل می‌شود و هیچ کلیدی برای کد HTTP در خروجی نیست. OpenAPI فعلی جدول کدهای خطا ندارد؛ به همین دلیل در این مستند جدولی از کدها نیامده است.
-
-### خطاهای رایج و راه‌حل
+فقط `success` را بررسی کنید. دلیل ناموفق بودن در `message` و معادل عددی آن در `code` است. از مقدار `code` نمی‌توان فهمید که درخواست به سرور رسیده است یا نه.
 
 | نشانه | علت احتمالی | راه‌حل |
 |---|---|---|
-| `code = 401` | `APIIR_TOKEN` در `wp-config.php` تعریف نشده یا کلید نامعتبر است | کلید را از `https://p.api.ir` کپی و با `define('APIIR_TOKEN', '...')` تعریف کنید |
-| `code = 401` با کلید درست | IP سرور در «مدیریت IP» کلید مجاز نیست | IP خروجی را با `apiir_my_ip()` بگیرید و در پنل مجاز کنید |
-| `message` حاوی `cURL error 7` / `28` / `could not resolve host` | مسیر خروجی هاست اشتراکی بسته است یا فایروال درخواست خروجی را مسدود می‌کند | از هاستینگ بخواهید دسترسی خروجی HTTPS به `s.api.ir` را باز کند |
-| `message` حاوی `SSL certificate problem` | گواهی‌های هاست قدیمی است | گواهی‌های هاست (بسته‌ی CA) را به‌روزرسانی کنید؛ خاموش کردن `APIIR_SSL_VERIFY` راه‌حل نیست |
-| `message` حاوی `Operation timed out` | مهلت پاسخ تمام شده | برای همان فراخوانی `$timeout` بزرگ‌تری بدهید (بخش ۳) |
-| هیچ درخواستی به سرور نمی‌رسد | افزونه‌های امنیتی درخواست‌های خروجی را مسدود می‌کنند | در تنظیمات افزونه‌ی امنیتی، `s.api.ir` را مجاز کنید |
-| `success = false` با پیام مربوط به اعتبار | اعتبار حساب کافی نیست | حساب خود را در `https://p.api.ir` شارژ کنید |
+| کد `401` | کلید تنظیم نشده، نامعتبر یا محدود به IP دیگر است | کلید را از `https://p.api.ir` دوباره کپی و محدودیت IP آن را بررسی کنید |
+| پیام خطای اتصال یا DNS | مسیر خروجی سرور شما به `s.api.ir` بسته است | فایروال یا پروکسی سرور را بررسی کنید |
+| پیام خطای گواهی SSL | گواهی‌های سرور شما قدیمی است | به‌روزرسانی گواهی‌های ریشه‌ی هاست |
+| پایان زمان انتظار | پاسخ در زمان تعیین‌شده نرسیده است | مقدار Timeout همان فراخوانی را بیشتر کنید |
+| مسدود شدن درخواست | افزونه‌ی امنیتی یا ثابت `WP_HTTP_BLOCK_EXTERNAL` جلوی اتصال را گرفته است | دامنه‌ی `s.api.ir` را مجاز کنید |
 
-### پرهیز از حلقه‌ی بی‌نهایت
-
-اگر پاسخ `success` نبود، **دوباره تلاش نکنید**. SDK هیچ retry ای ندارد و افزونه‌ی شما هم نباید داشته باشد: حلقه‌ی مدیریت‌نشده هم منابع سرور را مصرف می‌کند و هم برای شما هزینه دارد (پرداخت به‌ازای مصرف). پیام را به کاربر نشان دهید و متوقف شوید.
+> پس از پاسخ ناموفق، درخواست را خودکار تکرار نکنید؛ هر فراخوانی ممکن است از اعتبار حساب کم کند. پیام را به کاربر نشان دهید و منتظر تصمیم او بمانید.
 
 ---
 
-## ۱۰. نکات امنیتی و عملیاتی وردپرس
+## ۱۰. نکات امنیتی و عملیاتی
 
-- **توکن فقط در `wp-config.php`** — هرگز در `wp_options` عمومی، فایل قالب یا مخزن گیت.
-- **SDK فقط سمت سرور اجرا شود** — توکن هرگز به JavaScript یا پاسخ REST نرسد.
-- **هر endpoint، admin-ajax یا `admin_post` که SDK را صدا می‌زند** باید `nonce` (`check_admin_referer` / `check_ajax_referer`) و `current_user_can` را بررسی کند.
-- **پس از تحویل پروژه کلید را حذف کنید** و مالک سایت کلید خودش را بسازد؛ مسئولیت استعلام‌ها با مالک کلید است.
-- **قفل ضد ارسال دوباره** روی فرم‌ها بگذارید (غیرفعال کردن دکمه پس از کلیک، یا `transient` مثل سناریوی ۱) تا یک درخواست چند بار ارسال نشود.
-- **ورودی کاربر را قبل از ارسال اعتبارسنجی کنید** با توابع `sanitize_*` وردپرس و بررسی قالب (کد ملی ۱۰ رقمی، موبایل با `09`، شبا با `IR`) تا اعتبار حساب بابت درخواست نامعتبر مصرف نشود.
-- **همه‌ی توابع داخل `function_exists` هستند** تا اگر افزونه‌ی دیگری هم همین SDK را داشت، خطای «تعریف مجدد تابع» رخ ندهد.
-- **SDK هیچ چیزی ذخیره نمی‌کند و هیچ hook ای ثبت نمی‌کند** — فقط تابع است؛ ذخیره‌سازی (مثلاً transient کد یک‌بارمصرف) با افزونه‌ی شماست.
+- **نگه‌داری کلید:** کلید را در `wp-config.php` نگه دارید، نه در `wp_options` عمومی، فایل قالب، JavaScript یا پاسخ REST.
+- **دسترسی:** در هر endpoint مقدار nonce و `current_user_can` را بررسی کنید.
+- **نمایش پیام در HTML:** متن `message` و داده‌های پاسخ را با `esc_html` نمایش دهید.
+- **ورودی کاربر:** پیش از ارسال، قالب کد ملی، موبایل، شبا و کد پستی را بررسی کنید.
+- **ارسال دوباره‌ی فرم:** پس از کلیک، دکمه را غیرفعال کنید تا یک کاربر چند درخواست هم‌زمان نفرستد.
+- **محدودیت IP:** برای کلیدهای سرور، محدودیت IP را در پنل فعال کنید.
+- **مالکیت کلید:** پس از تحویل پروژه، کلید خود را حذف کنید تا مالک پروژه کلید خودش را بسازد.
 
 ---
 
 ## ۱۱. پشتیبانی و منابع
 
-| منبع | آدرس |
-|---|---|
-| پنل کاربری | `https://p.api.ir` |
-| نمونه‌کد سایر زبان‌ها | `https://s.api.ir/code` |
-| OpenAPI به‌روز | `https://s.api.ir/json` |
-| مستندات Postman | `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi` |
-| وضعیت و اپتایم سرویس‌ها | `https://status.api.ir/status/api-ir` |
-| ایمیل | `info@api.ir` |
-| تلفن | `90002244` |
-| وب‌سایت | `https://api.ir` |
+- وب‌سایت `https://api.ir`
+- پنل کاربری `https://p.api.ir`
+- نمونه‌کد زبان‌ها `https://s.api.ir/code`
+- نسخه‌ی به‌روز OpenAPI در `https://s.api.ir/json`
+- مستندات Postman در `https://documenter.getpostman.com/view/40733477/2sAYJ7gJsi`
+- وضعیت سرویس‌ها `https://status.api.ir/status/api-ir`
+- ایمیل `info@api.ir`
+- تلفن `90002244`
+- مخزن `https://github.com/api-ir/wordpress-sdk`
+- صفحه‌ی گیت‌هاب شرکت `https://github.com/api-ir`
+
+</div>

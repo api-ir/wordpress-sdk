@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس UnpaidChequeLite — استعلام تعداد چک برگشتی Lite
+ * استعلام تعداد چک برگشتی Lite
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,18 +14,16 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_unpaid_cheque_lite')) {
     /**
-     * استعلام تعداد چک برگشتی Lite
+     * استعلام فقط تعداد چک‌های برگشتی فرد
      *
-     * استعلام تعداد چک‌های برگشتی فرد؛ نسخه‌ی سبک برای ارزیابی ریسک اعتباری.
-     *
-     * @param string $nationalCode کد ملی
-     * @param int    $timeout      مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۳۰ ثانیه (استعلام سبک، از تنظیم سراسری APIIR_TIMEOUT)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string $national_code کد ملی
+     * @param int    $timeout       مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['count']
      */
-    function apiir_unpaid_cheque_lite($nationalCode, $timeout = APIIR_TIMEOUT)
+    function apiir_unpaid_cheque_lite($national_code, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/UnpaidChequeLite', [
-            'nationalCode' => $nationalCode,
+            'nationalCode' => (string)$national_code,
         ], $timeout);
     }
 }

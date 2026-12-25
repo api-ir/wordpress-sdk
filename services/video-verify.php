@@ -1,7 +1,7 @@
 <?php
 /**
  * API.IR WordPress SDK
- * سرویس VideoVerify — احراز ویدئویی بایومتریک
+ * احراز ویدئویی بایومتریک
  *
  * @package  APIIR
  * @version  1.0.0
@@ -14,32 +14,30 @@ require_once __DIR__ . '/../core.php';
 
 if (!function_exists('apiir_video_verify')) {
     /**
-     * احراز ویدئویی بایومتریک
+     * احراز هویت بایومتریک ویدئویی با تطبیق چهره، زنده‌سنجی و گفتار
      *
-     * احراز هویت بایومتریک +Live: تطبیق ویدئوی سلفی با اطلاعات هویتی و تصویر کارت ملی، زنده‌سنجی و تطبیق متن خوانده‌شده.
-     *
-     * @param string $nationalCode      کد ملی
-     * @param string $birthDate         تاریخ تولد به فرمت 1370/1/1
-     * @param string $serialNumber      سریال پشت کارت ملی یا رهگیری رسید کارت ملی (حداقل ۵ کاراکتر)
-     * @param string $videoBase64       ویدئوی سلفی کاربر به صورت Base64 و حداکثر ۵ مگابایت
-     * @param string $speechText        متن تصادفی که فرد هنگام ضبط می‌خواند (حداقل ۱۰ کاراکتر)؛ از سرویس VideoVerifySpeechText دریافت کنید
-     * @param int    $matchingThreshold حد آستانه تطبیق چهره
-     * @param int    $livenessThreshold حد آستانه زنده سنجی
-     * @param int    $speechThreshold   حد آستانه تطبیق گفتار
-     * @param int    $timeout           مهلت پاسخ به ثانیه؛ پیش‌فرض این سرویس ۱۲۰ ثانیه (ارسال ویدئوی Base64 تا ۵ مگابایت و پردازش زمان‌بر)
-     * @return array success / code / message / data — خروجی data یک آرایه‌ی انجمنی (آبجکت) است
+     * @param string   $national_code      کد ملی
+     * @param string   $birth_date         تاریخ تولد شمسی با قالب 1370/1/1
+     * @param string   $serial_number      سریال پشت کارت ملی یا کد رهگیری رسید آن؛ دست‌کم ۵ نویسه
+     * @param string   $video_base64       ویدئوی سلفی با قالب Base64، حداکثر ۵ مگابایت
+     * @param string   $speech_text        متنی که کاربر هنگام ضبط ویدئو می‌خواند؛ دست‌کم ۱۰ نویسه
+     * @param int|null $matching_threshold حد آستانه‌ی تطبیق چهره
+     * @param int|null $liveness_threshold حد آستانه‌ی زنده‌سنجی
+     * @param int|null $speech_threshold   حد آستانه‌ی تطبیق گفتار
+     * @param int      $timeout            مقدار Timeout به ثانیه؛ پیش‌فرض از تنظیم سراسری
+     * @return array نتیجه در $result['data']، مثل $result['data']['isPassed']
      */
-    function apiir_video_verify($nationalCode, $birthDate, $serialNumber, $videoBase64, $speechText, $matchingThreshold = 80, $livenessThreshold = 80, $speechThreshold = 50, $timeout = 120)
+    function apiir_video_verify($national_code, $birth_date, $serial_number, $video_base64, $speech_text, $matching_threshold = null, $liveness_threshold = null, $speech_threshold = null, $timeout = APIIR_TIMEOUT)
     {
         return apiir_request('https://s.api.ir/api/sw1/VideoVerify', [
-            'nationalCode'      => $nationalCode,
-            'birthDate'         => $birthDate,
-            'serialNumber'      => $serialNumber,
-            'videoBase64'       => $videoBase64,
-            'speechText'        => $speechText,
-            'matchingThreshold' => (int)$matchingThreshold,
-            'livenessThreshold' => (int)$livenessThreshold,
-            'speechThreshold'   => (int)$speechThreshold,
+            'nationalCode'      => (string)$national_code,
+            'birthDate'         => (string)$birth_date,
+            'serialNumber'      => (string)$serial_number,
+            'videoBase64'       => (string)$video_base64,
+            'speechText'        => (string)$speech_text,
+            'matchingThreshold' => $matching_threshold === null ? null : (int)$matching_threshold,
+            'livenessThreshold' => $liveness_threshold === null ? null : (int)$liveness_threshold,
+            'speechThreshold'   => $speech_threshold === null ? null : (int)$speech_threshold,
         ], $timeout);
     }
 }
